@@ -1,0 +1,2924 @@
+/* =====================================================================
+   Sakura Lab — стили
+   Цвета и тени — в переменных ниже, ночная тема их переопределяет.
+   ===================================================================== */
+
+/* ---------- Дневная тема ---------- */
+:root {
+    --frame: #cdb7b7;
+    --panel: #e9dedd;
+    --card: #cdb6b6;
+    --ink: #2b1a1a;
+    --plum: #6b4448;
+    --active: #8a5555;
+    --pink: #e8899a;
+    --surface: #ffffff;
+    --on-accent: #ffffff;
+    --accent-text: var(--active);
+
+    --hero-bg: #ffffff;
+    --title-glow: 0 2px 12px rgba(255, 255, 255, 0.9), 0 4px 20px rgba(232, 137, 154, 0.35);
+    --veil: rgba(255, 240, 244, 0.9);
+    --glass: rgba(240, 230, 229, 0.72);
+    --footer-bg: linear-gradient(160deg, #8a5555, #6b4448 70%);
+    --kanji-opacity: 0.08;
+
+    --ok: #5f9e6c;
+    --ok-bg: #e3f3e6;
+    --bad: #c4566a;
+    --bad-bg: #fbe3e6;
+
+    /* Тени в тон палитры (сливовый, а не чёрный) */
+    --shadow-color: 107, 68, 72;
+    --shadow-soft: 0 2px 6px rgba(var(--shadow-color), 0.08), 0 8px 24px rgba(var(--shadow-color), 0.10);
+    --shadow-lift: 0 6px 14px rgba(var(--shadow-color), 0.14), 0 18px 40px rgba(var(--shadow-color), 0.18);
+    --shadow-pink: 0 6px 18px rgba(232, 137, 154, 0.45);
+
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+
+    --font-text: "Open Sans", "Segoe UI", sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-jp: "Noto Serif JP", serif;
+
+    color-scheme: light;
+}
+
+/* ---------- Ночная тема: 夜桜, «ночная сакура» под луной ---------- */
+:root[data-theme="night"] {
+    --frame: #140c11;
+    --panel: #211419;
+    --card: #33212a;
+    --ink: #f7e8ee;
+    --plum: #d8b9c4;
+    --active: #a65d6e;
+    --pink: #f093a8;
+    --surface: #2a1a22;
+    --accent-text: #f093a8;
+
+    /* луна вверху справа, вокруг неё мягкое свечение */
+    --hero-bg:
+        radial-gradient(circle at 74% 24%, #fff6e6 0 3.2%, rgba(255, 228, 206, 0.6) 4.4%, rgba(255, 190, 205, 0.16) 13%, transparent 32%),
+        linear-gradient(180deg, #2d1a31 0%, #1e1223 60%, #170d19 100%);
+    --title-glow: 0 0 18px rgba(240, 147, 168, 0.55), 0 0 40px rgba(240, 147, 168, 0.25);
+    --veil: rgba(20, 12, 17, 0.92);
+    --glass: rgba(33, 20, 25, 0.72);
+    --footer-bg: linear-gradient(160deg, #3b2231, #1b1118 75%);
+    --kanji-opacity: 0.12;
+
+    --ok: #8fd19c;
+    --ok-bg: rgba(127, 185, 138, 0.18);
+    --bad: #f08a9b;
+    --bad-bg: rgba(217, 112, 127, 0.18);
+
+    --shadow-color: 0, 0, 0;
+    --shadow-pink: 0 6px 22px rgba(240, 147, 168, 0.45);
+
+    color-scheme: dark;
+}
+
+/* Смена темы — круговой волной (View Transitions, script.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+
+/* =====================================================================
+   База
+   ===================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--active) var(--frame);
+}
+
+html.modal-open {
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-text);
+    font-weight: 300;
+    color: var(--plum);
+    background: var(--frame);
+    padding: 14px;
+    overflow-x: clip;
+}
+
+/* лёгкое «зерно», как у японской бумаги васи */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--pink);
+    color: #fff;
+}
+
+.kanji {
+    font-family: var(--font-jp);
+}
+
+.page {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    /* cqw = 1% ширины страницы: картинки масштабируются как в макете (фрейм 1680px) */
+    container-type: inline-size;
+}
+
+.page:not([hidden]) {
+    animation: page-in 0.6s ease backwards;
+}
+
+.panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    background: var(--panel);
+    border-radius: 8px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.deco {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+}
+
+/* маленькая подпись над заголовком: иероглиф + слово */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.eyebrow .kanji {
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+}
+
+.eyebrow::after {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.4cqw, 50px);
+    font-weight: 500;
+    line-height: 1.12;
+    color: var(--ink);
+}
+
+.section-lead {
+    max-width: 560px;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================================
+   Служебные элементы: заставка, шторка, курсор, кнопки
+   ===================================================================== */
+
+/* ---------- Заставка ---------- */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: none;
+    place-items: center;
+    background: var(--panel);
+    transition: transform 0.9s var(--ease-in-out), border-radius 0.9s var(--ease-in-out);
+}
+
+.has-intro .preloader {
+    display: grid;
+}
+
+.preloader.done {
+    transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 14vh 14vh;
+}
+
+.preloader-inner {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+}
+
+.enso {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    rotate: -20deg;
+}
+
+.enso path {
+    fill: none;
+    stroke: var(--active);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.3s var(--ease-in-out) 0.1s forwards;
+}
+
+.preloader-kanji {
+    font-size: 76px;
+    color: var(--pink);
+    animation: pop 0.8s var(--ease-out) 0.6s backwards;
+}
+
+.preloader-text {
+    position: absolute;
+    top: calc(100% + 18px);
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    white-space: nowrap;
+    color: var(--accent-text);
+    animation: fade-up 0.8s ease 0.9s backwards;
+}
+
+/* ---------- Шторка между страницами ---------- */
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, var(--active), var(--plum));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    pointer-events: none;
+}
+
+:root[data-theme="night"] .curtain {
+    background: linear-gradient(160deg, #3b2231, #140c11);
+}
+
+.curtain span {
+    font-size: 96px;
+    color: var(--pink);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.curtain.in {
+    transform: scaleY(1);
+    transition: transform 0.5s var(--ease-in-out);
+    pointer-events: auto;
+}
+
+.curtain.in span {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+.curtain.out {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease-in-out);
+}
+
+/* ---------- Полоска прокрутки ---------- */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 36;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--active));
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* ---------- Свой курсор (только мышь) ---------- */
+.cursor,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cursor-on .cursor,
+.cursor-on .cursor-ring {
+    opacity: 1;
+}
+
+.cursor {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: var(--active);
+    transition: opacity 0.3s, scale 0.2s;
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1.5px solid var(--pink);
+    transition: opacity 0.3s, width 0.3s, height 0.3s, margin 0.3s, background-color 0.3s, border-color 0.3s, scale 0.2s;
+}
+
+.cursor-ring.hover {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-color: transparent;
+    background: rgba(232, 137, 154, 0.18);
+}
+
+.cursor-ring.down {
+    scale: 0.8;
+}
+
+/* над полями ввода — обычный текстовый курсор */
+.cursor-text .cursor,
+.cursor-text .cursor-ring {
+    opacity: 0 !important;
+}
+
+html.custom-cursor,
+html.custom-cursor * {
+    cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea {
+    cursor: text !important;
+}
+
+html.custom-cursor select {
+    cursor: pointer !important;
+}
+
+/* ---------- Кнопки «тема» и «наверх» ---------- */
+.theme-toggle,
+.to-top {
+    position: fixed;
+    right: 22px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-lift);
+    transform: translate(var(--tx, 0px), var(--ty, 0px));
+}
+
+.theme-toggle {
+    top: 20px;
+    overflow: hidden;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s var(--ease-out), background-color 0.3s;
+}
+
+.theme-toggle svg {
+    position: absolute;
+    inset: 0;
+    width: 22px;
+    height: 22px;
+    margin: auto;
+    transition: translate 0.5s var(--ease-out), rotate 0.5s var(--ease-out), opacity 0.3s;
+}
+
+/* днём видна луна (включить ночь), ночью — солнце */
+.theme-toggle .moon {
+    color: var(--active);
+}
+
+.theme-toggle .sun {
+    color: #f2b84b;
+    translate: 0 30px;
+    rotate: -90deg;
+    opacity: 0;
+}
+
+:root[data-theme="night"] .theme-toggle .sun {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+}
+
+:root[data-theme="night"] .theme-toggle .moon {
+    translate: 0 -30px;
+    rotate: 90deg;
+    opacity: 0;
+}
+
+.to-top {
+    bottom: 22px;
+    background: var(--active);
+    color: #fff;
+    font-size: 20px;
+    opacity: 0;
+    translate: 0 20px;
+    pointer-events: none;
+    transition: opacity 0.3s, translate 0.3s, background-color 0.2s, transform 0.25s var(--ease-out);
+}
+
+.to-top.show {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+}
+
+.to-top:hover {
+    background: var(--pink);
+}
+
+/* ---------- Лепестки (canvas создаёт script.js) ---------- */
+.petals {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   Меню
+   ===================================================================== */
+
+nav {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 2vw, 24px);
+}
+
+nav a {
+    display: inline-block;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 5px 18px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(var(--shadow-color), 0.15);
+}
+
+nav a:hover {
+    background: var(--panel);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(var(--shadow-color), 0.18);
+}
+
+nav a.on {
+    background: var(--active);
+    color: var(--on-accent);
+    box-shadow: 0 3px 10px rgba(138, 85, 85, 0.4);
+}
+
+/* Плавающее меню-«пилюля»: появляется, когда основное уехало вверх */
+.float-nav {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    z-index: 35;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+    max-width: calc(100% - 140px);
+    padding: 7px;
+    overflow-x: auto;
+    border-radius: 30px;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: var(--shadow-lift);
+    scrollbar-width: none;
+    opacity: 0;
+    transform: translate(-50%, -160%);
+    transition: transform 0.5s var(--ease-out), opacity 0.4s;
+}
+
+.float-nav.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.float-nav a {
+    padding: 5px 14px;
+}
+
+
+/* =====================================================================
+   Главная: первый экран
+   ===================================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: max(540px, 57cqw);
+    background: var(--hero-bg);
+    border-radius: 14px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* огромный полупрозрачный иероглиф «сакура» за заголовком */
+.hero-kanji {
+    position: absolute;
+    z-index: 1;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    translate: 0 calc(var(--sy, 0) * 0.45px);
+    font-size: clamp(220px, 36cqw, 520px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--pink);
+    opacity: var(--kanji-opacity);
+    pointer-events: none;
+}
+
+/* вертикальная японская надпись, как на вывесках */
+.hero-vertical {
+    position: absolute;
+    z-index: 2;
+    top: 110px;
+    right: 34px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-jp);
+    font-size: 14px;
+    letter-spacing: 0.5em;
+    color: var(--accent-text);
+    opacity: 0.75;
+}
+
+.hero-vertical::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 60px;
+    margin-top: 16px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.greeting {
+    position: absolute;
+    z-index: 3;
+    top: 31%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    color: var(--accent-text);
+    box-shadow: 0 2px 10px rgba(var(--shadow-color), 0.12);
+}
+
+.greeting::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pink);
+    animation: ping 2s infinite;
+}
+
+.greeting .kanji {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+
+.hero h1 {
+    position: absolute;
+    z-index: 2;
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    translate: 0 calc(var(--sy, 0) * 0.25px);
+    font-size: clamp(34px, 6.2cqw, 88px);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--ink);
+    text-shadow: var(--title-glow);
+}
+
+/* буквы заголовка (их создаёт script.js) подпрыгивают под курсором */
+.hero h1 .char {
+    display: inline-block;
+    transition: translate 0.35s var(--ease-out), color 0.35s;
+}
+
+.hero h1 .char:hover {
+    translate: 0 -0.14em;
+    color: var(--pink);
+}
+
+.hero-sub {
+    position: absolute;
+    z-index: 2;
+    top: 52.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-jp);
+    font-size: clamp(12px, 1.1cqw, 16px);
+    letter-spacing: 0.3em;
+    white-space: nowrap;
+    color: var(--accent-text);
+}
+
+.hero .btn {
+    position: absolute;
+    z-index: 2;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%) translate(var(--tx, 0px), var(--ty, 0px));
+    overflow: hidden;
+    padding: 11px 62px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--shadow-pink);
+    transition: background-color 0.2s, transform 0.25s var(--ease-out);
+}
+
+.hero .btn:hover {
+    background: var(--active);
+}
+
+/* блик, пробегающий по кнопке */
+.hero .btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: shine 4s ease-in-out 2.5s infinite;
+}
+
+.hero-link {
+    position: absolute;
+    z-index: 2;
+    top: 67.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-bottom: 2px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--accent-text);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s, color 0.2s;
+}
+
+.hero-link:hover {
+    background-size: 100% 1px;
+}
+
+.hero .hero-text {
+    position: absolute;
+    z-index: 2;
+    left: 24px;
+    bottom: 22px;
+    max-width: 360px;
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* стрелка «листайте вниз» */
+.scroll-hint {
+    position: absolute;
+    z-index: 2;
+    bottom: 22px;
+    left: 50%;
+    width: 26px;
+    height: 42px;
+    margin-left: -13px;
+    border: 2px solid var(--card);
+    border-radius: 14px;
+}
+
+.scroll-hint span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--active);
+    animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+/* Ветки: размеры и позиции из Figma (789×542, 789×481), переведены в cqw */
+.branch-left {
+    top: 0;
+    left: 0.18cqw;
+    width: 46.96cqw;
+    height: 32.26cqw;
+    background-image: url("branch-left.png");
+    transform-origin: 0 40%;
+    animation: sway-left 7s ease-in-out infinite alternate;
+}
+
+.branch-right {
+    top: 27.38cqw;
+    left: 52.92cqw;
+    width: 46.96cqw;
+    height: 28.63cqw;
+    background-image: url("branch-right.png");
+    /* поворот на 180° идёт вокруг центра, иначе ветка уезжает влево */
+    transform: rotate(180deg);
+    animation: sway-right 8s ease-in-out infinite alternate;
+}
+
+/* ветки сдвигаются за мышью (--mx/--my) и при прокрутке (--sy) */
+.branch-left,
+.branch-right {
+    translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -12px + var(--sy, 0) * -0.15px);
+    transition: translate 0.6s ease-out;
+}
+
+/* ночью чёрные ветки подсвечены по контуру лунным светом */
+:root[data-theme="night"] .branch-left,
+:root[data-theme="night"] .branch-right {
+    filter: drop-shadow(0 0 1px rgba(255, 228, 236, 0.75)) drop-shadow(0 0 14px rgba(240, 147, 168, 0.35));
+}
+
+/* Появление первого экрана — после заставки (класс .loaded ставит script.js) */
+.loaded .hero-kanji {
+    animation: kanji-in 2.4s ease-out backwards;
+}
+
+.loaded .hero h1 .char {
+    animation: char-in 0.9s var(--ease-out) var(--d) backwards;
+}
+
+.loaded .greeting {
+    animation: fade-up 1s ease 0.5s backwards;
+}
+
+.loaded .hero-sub {
+    animation: fade-up 1s ease 0.9s backwards;
+}
+
+.loaded .hero .btn {
+    animation: fade-up 1s ease 1.1s backwards, glow 3s ease-in-out 2.2s infinite;
+}
+
+.loaded .hero-link {
+    animation: fade-up 1s ease 1.25s backwards;
+}
+
+.loaded .hero .hero-text {
+    animation: fade-up 1s ease 1.35s backwards;
+}
+
+.loaded .hero-vertical {
+    animation: fade-up 1.2s ease 1.5s backwards;
+}
+
+.loaded .scroll-hint {
+    animation: fade-up 1s ease 1.6s backwards;
+}
+
+
+/* =====================================================================
+   Главная: цифры
+   ===================================================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 14px;
+    padding: 34px 20px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.stat {
+    position: relative;
+    padding: 6px 20px;
+    text-align: center;
+}
+
+.stat + .stat::before {
+    content: "";
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    left: 0;
+    width: 1px;
+    background: var(--card);
+}
+
+.stat-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(46px, 5cqw, 74px);
+    font-weight: 600;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--pink), var(--active));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat-num small {
+    font-size: 0.45em;
+}
+
+.stat-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+}
+
+
+/* =====================================================================
+   Главная: форматы занятий
+   ===================================================================== */
+
+.formats {
+    margin-top: 14px;
+    padding: 30px 0 30px 26px;
+    overflow: hidden;
+    background: var(--panel);
+    border-radius: 14px;
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 70px;
+}
+
+.formats h2 {
+    margin-bottom: 26px;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.formats-row {
+    display: flex;
+    gap: 18px;
+    /* место сверху и снизу, чтобы тень и подъём карточки не обрезались */
+    padding: 10px 26px 22px 0;
+    overflow-x: auto;
+}
+
+.format-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 260px;
+    overflow: hidden;
+    padding: 22px 16px;
+    background: var(--card);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--ink);
+    box-shadow: var(--shadow-soft);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 0.25s ease-out, box-shadow 0.3s;
+}
+
+.format-card:hover {
+    --lift: -6px;
+    box-shadow: var(--shadow-lift);
+}
+
+/* блик, который следует за курсором (--gx/--gy ставит script.js) */
+.format-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.45), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+:root[data-theme="night"] .format-card::before {
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(240, 147, 168, 0.22), transparent 55%);
+}
+
+.format-card:hover::before {
+    opacity: 1;
+}
+
+.format-card h3 {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.format-card .icon {
+    margin-bottom: 22px;
+    font-size: 22px;
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.format-card:hover .icon {
+    transform: scale(1.35) rotate(-8deg);
+}
+
+.format-card p {
+    margin-bottom: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.join {
+    align-self: center;
+    margin-top: auto;
+    padding: 6px 34px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--panel);
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(var(--shadow-color), 0.15);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.join:hover {
+    background: var(--active);
+    color: #fff;
+}
+
+
+/* =====================================================================
+   Главная: путь ученика
+   ===================================================================== */
+
+.path {
+    margin-top: 14px;
+    padding: 44px 34px 54px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.path-list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+    padding: 0;
+    list-style: none;
+}
+
+/* серая дорожка и розовая линия поверх неё (--line ставит script.js при прокрутке) */
+.path-list::before,
+.path-list::after {
+    content: "";
+    position: absolute;
+    top: 31px;
+    left: calc((100% - 72px) / 8);
+    right: calc((100% - 72px) / 8);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--card);
+}
+
+.path-list::after {
+    background: linear-gradient(90deg, var(--pink), var(--active));
+    transform: scaleX(var(--line, 0));
+    transform-origin: left;
+}
+
+.path-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.step-num {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border: 2px solid var(--card);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 24px;
+    color: var(--accent-text);
+    transition: background-color 0.5s, color 0.5s, border-color 0.5s, box-shadow 0.5s, scale 0.5s var(--ease-out);
+}
+
+.path-step.lit .step-num {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 0 0 0 8px rgba(232, 137, 154, 0.18), var(--shadow-pink);
+    scale: 1.08;
+}
+
+.path-step h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.path-step p {
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================================
+   Главная: мини-урок
+   ===================================================================== */
+
+.quiz {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 50px 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--panel), var(--card));
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 70px;
+}
+
+html:not(.js) .quiz {
+    display: none;
+}
+
+.quiz-bg-kanji {
+    position: absolute;
+    right: -2%;
+    bottom: -16%;
+    font-size: clamp(200px, 24cqw, 340px);
+    line-height: 1;
+    color: var(--pink);
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.quiz-intro {
+    position: relative;
+}
+
+.quiz-score {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.quiz-score span {
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: var(--surface);
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(var(--shadow-color), 0.1);
+}
+
+.quiz-score b {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--accent-text);
+}
+
+.quiz-score b.bump {
+    animation: bump 0.4s var(--ease-out);
+}
+
+.quiz-keys {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+}
+
+.quiz-card {
+    position: relative;
+    z-index: 1;
+    padding: 30px;
+    border-radius: 22px;
+    background: var(--surface);
+    text-align: center;
+    box-shadow: var(--shadow-lift);
+}
+
+.quiz-char {
+    font-family: var(--font-jp);
+    font-size: 120px;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.quiz-char.pop {
+    animation: pop 0.5s var(--ease-out);
+}
+
+.quiz-hint {
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.quiz-option {
+    position: relative;
+    padding: 12px 10px;
+    border: 2px solid var(--card);
+    border-radius: 14px;
+    background: var(--panel);
+    font-size: 22px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.quiz-option small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--plum);
+}
+
+.quiz-option kbd {
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    font-family: inherit;
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--pink);
+    transform: translateY(-2px);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+.quiz-option.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+}
+
+.quiz-option.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    animation: shake 0.45s;
+}
+
+.quiz-feedback {
+    min-height: 1.6em;
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--accent-text);
+}
+
+
+/* =====================================================================
+   Главная: бегущие строки
+   ===================================================================== */
+
+.marquee {
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 14px 0;
+    border-radius: 14px;
+    background: var(--active);
+    box-shadow: var(--shadow-soft);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 56px;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+/* вторая строка едет в обратную сторону */
+.marquee-track.alt {
+    margin-top: 10px;
+    animation-duration: 46s;
+    animation-direction: reverse;
+    opacity: 0.75;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee span {
+    font-family: var(--font-jp);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: #fff;
+}
+
+.marquee span::after {
+    content: "✿";
+    margin-left: 56px;
+    color: var(--pink);
+}
+
+
+/* =====================================================================
+   Главная: почему Sakura Lab
+   ===================================================================== */
+
+.why {
+    position: relative;
+    overflow: hidden;
+    min-height: max(520px, 44cqw);
+    margin-top: 14px;
+    padding: 40px;
+    border-radius: 14px;
+    background: #f1c9d0;
+    box-shadow: var(--shadow-soft);
+}
+
+/* фото слегка «отъезжает» при прокрутке (--p ставит script.js) */
+.why-bg {
+    position: absolute;
+    inset: 0;
+    background: url("people.jpg") center bottom / cover no-repeat;
+    transform: scale(calc(1.18 - var(--p, 1) * 0.18));
+    transform-origin: center bottom;
+}
+
+/* дымка сверху, чтобы текст читался поверх фото */
+.why::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, var(--veil) 0%, rgba(255, 240, 244, 0.4) 35%, rgba(255, 240, 244, 0) 62%);
+}
+
+:root[data-theme="night"] .why::before {
+    background: linear-gradient(180deg, var(--veil) 0%, rgba(20, 12, 17, 0.6) 45%, rgba(20, 12, 17, 0.35) 100%);
+}
+
+.why h2,
+.why p {
+    position: relative;
+    z-index: 2;
+}
+
+.why h2 {
+    font-size: 20px;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.why p {
+    max-width: 900px;
+    margin-top: 10px;
+    font-size: clamp(22px, 2.7cqw, 40px);
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+/* слова (их создаёт script.js) загораются по мере прокрутки */
+.why .word {
+    opacity: 0.18;
+    transition: opacity 0.4s;
+}
+
+.why .word.lit {
+    opacity: 1;
+}
+
+
+/* =====================================================================
+   Главная: хайку
+   ===================================================================== */
+
+.haiku {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(30px, 7cqw, 110px);
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 70px 30px;
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--shadow-soft);
+}
+
+.haiku::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 460px;
+    height: 460px;
+    translate: -50% -50%;
+    background: url("flower-blur.svg") center / contain no-repeat;
+    opacity: 0.22;
+    animation: spin 120s linear infinite;
+}
+
+.haiku-jp {
+    position: relative;
+    writing-mode: vertical-rl;
+    font-size: clamp(26px, 2.6cqw, 38px);
+    line-height: 1.9;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+}
+
+/* иероглифы проявляются по одному, как будто их пишут кистью */
+.haiku-jp .hchar {
+    opacity: 0;
+    filter: blur(5px);
+    transition: opacity 0.7s, filter 0.7s;
+    transition-delay: calc(var(--d) * 0.09s + 0.2s);
+}
+
+html:not(.js) .haiku-jp .hchar,
+.haiku.visible .hchar {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.haiku-ru {
+    position: relative;
+    max-width: 380px;
+}
+
+.haiku-ru blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.3cqw, 32px);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.haiku-author {
+    display: block;
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+
+/* =====================================================================
+   Общие блоки страниц
+   ===================================================================== */
+
+.page-head {
+    position: relative;
+    margin: 56px auto 46px;
+    text-align: center;
+}
+
+.page-head .kanji {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(90px, 14cqw, 180px);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--pink);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.page-head h1 {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 3.6cqw, 52px);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.page-head p {
+    position: relative;
+    max-width: 560px;
+    margin: 10px auto 0;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+}
+
+.back {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 4px 18px;
+    border-radius: 14px;
+    background: var(--card);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+.back:hover {
+    background: var(--active);
+    color: #fff;
+}
+
+
+/* =====================================================================
+   О нас
+   ===================================================================== */
+
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.about .page-head {
+    margin: 40px auto 0;
+}
+
+.contacts {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(340px, 90vw);
+    height: 340px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    color: #fff;
+}
+
+.contacts::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("flower-blur.svg") center / contain no-repeat,
+        radial-gradient(circle, #8a5555aa, #8a555500 70%);
+    animation: spin 80s linear infinite;
+}
+
+.contacts a {
+    position: relative;
+    overflow-wrap: anywhere;
+}
+
+.contacts a:hover {
+    color: var(--panel);
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: min(1000px, 100%);
+}
+
+.value {
+    padding: 30px 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.value:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+}
+
+.value .kanji {
+    display: block;
+    font-size: 46px;
+    line-height: 1.2;
+    color: var(--pink);
+}
+
+.value h3 {
+    margin: 10px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.value p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================================
+   Группы
+   ===================================================================== */
+
+.intro {
+    position: relative;
+    z-index: 2;
+    width: min(640px, calc(100% - 40px));
+    margin: 36px 0 0 40px;
+}
+
+.intro h1 {
+    margin-bottom: 16px;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+}
+
+.intro p {
+    margin-bottom: 18px;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+}
+
+.intro b {
+    font-weight: 600;
+    color: var(--accent-text);
+}
+
+.courses {
+    position: relative;
+    z-index: 2;
+    width: min(380px, 92%);
+    margin: 50px auto 30px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-lift);
+}
+
+.course {
+    min-height: 300px;
+    margin-bottom: 10px;
+    padding: 24px 20px 28px;
+    border-radius: 8px;
+    background: var(--panel);
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(var(--shadow-color), 0.12);
+}
+
+:root[data-theme="night"] .course {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.course:last-child {
+    margin-bottom: 0;
+}
+
+.course-num {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--pink);
+}
+
+.course h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+}
+
+.course h3 {
+    margin-bottom: 26px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.course p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink);
+}
+
+/* Цветы: размеры и поворот из Figma. Figma даёт Top/Left рамки вокруг
+   повёрнутой картинки, здесь они пересчитаны в позицию самой картинки
+   (поворот вокруг центра). Угол с обратным знаком: в Figma «+» — против часовой.
+   Сверху — в процентах высоты страницы: у нас она короче макета, а так все
+   четыре цветка остаются видны и стоят в тех же пропорциях. */
+.flower-1,
+.flower-2,
+.flower-3,
+.flower-4 {
+    /* тень по контуру цветка, а не по прямоугольнику картинки */
+    filter: drop-shadow(0 12px 18px rgba(var(--shadow-color), 0.3));
+    animation: bob 9s ease-in-out infinite alternate;
+}
+
+.flower-1 {
+    top: 14%;
+    left: 1.13cqw;
+    width: 42.32cqw;
+    height: 75.24cqw;
+    background-image: url("flower-1.png");
+    transform: rotate(67.4deg);
+}
+
+.flower-2 {
+    top: 31%;
+    left: 60.84cqw;
+    width: 42.32cqw;
+    height: 75.24cqw;
+    background-image: url("flower-2.png");
+    transform: rotate(97.17deg);
+    animation-duration: 11s;
+    animation-delay: -4s;
+}
+
+.flower-3 {
+    top: 50%;
+    left: -13.36cqw;
+    width: 44.85cqw;
+    height: 79.72cqw;
+    background-image: url("flower-3.png");
+    transform: rotate(-149.39deg);
+    animation-duration: 10s;
+    animation-delay: -2s;
+}
+
+.flower-4 {
+    top: 66%;
+    left: 52.68cqw;
+    width: 46.69cqw;
+    height: 82.99cqw;
+    background-image: url("flower-4.png");
+    transform: rotate(118.51deg);
+    animation-duration: 12s;
+    animation-delay: -6s;
+}
+
+
+/* =====================================================================
+   Стоимость
+   ===================================================================== */
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.prices-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 26px;
+    margin-bottom: 30px;
+}
+
+.price-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 300px;
+    padding: 36px 26px 30px;
+    border-radius: 18px;
+    background: var(--surface);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 0.25s ease-out, box-shadow 0.3s;
+}
+
+.price-card:hover {
+    --lift: -8px;
+    box-shadow: var(--shadow-lift);
+}
+
+.price-card.featured {
+    background: linear-gradient(160deg, var(--active), var(--plum));
+    color: #fff;
+    box-shadow: var(--shadow-lift);
+}
+
+:root[data-theme="night"] .price-card.featured {
+    background: linear-gradient(160deg, #7c3f50, #3b2231);
+}
+
+/* бегущая по краю розовая подсветка */
+.price-card.featured::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), var(--pink), transparent 25%, transparent 50%, var(--pink) 60%, transparent 85%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate-border 4s linear infinite;
+    pointer-events: none;
+}
+
+.price-card h2 {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.price {
+    margin: 18px 0 22px;
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.price small {
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.featured .price {
+    color: #fff;
+}
+
+.price-card ul {
+    flex: 1;
+    margin-bottom: 26px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.price-card li::before {
+    content: "✿ ";
+    color: var(--pink);
+}
+
+.price-btn {
+    padding: 9px 38px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--card);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.price-btn:hover {
+    background: var(--active);
+    color: #fff;
+}
+
+.featured .price-btn {
+    background: var(--pink);
+    color: #fff;
+}
+
+.featured .price-btn:hover {
+    background: #fff;
+    color: var(--active);
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 16px;
+    border-radius: 12px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-pink);
+}
+
+.prices-help {
+    margin-bottom: 46px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.link-btn {
+    padding: 0 0 2px;
+    border: 0;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    color: var(--accent-text);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.link-btn:hover {
+    color: var(--pink);
+}
+
+
+/* =====================================================================
+   FAQ
+   ===================================================================== */
+
+.faq-list {
+    width: min(760px, 100%);
+    margin: 0 auto 56px;
+}
+
+.faq-item {
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.3s;
+}
+
+.faq-item[open] {
+    box-shadow: var(--shadow-lift);
+}
+
+.faq-item summary {
+    position: relative;
+    padding: 20px 56px 20px 24px;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* плюсик, превращающийся в крестик */
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 22px;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--pink);
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+}
+
+.faq-item[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-item p {
+    padding: 0 24px 22px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* плавное раскрытие ответа там, где браузер это умеет */
+@supports (interpolate-size: allow-keywords) {
+    :root {
+        interpolate-size: allow-keywords;
+    }
+
+    .faq-item::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 0.4s var(--ease-out), content-visibility 0.4s allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+        block-size: auto;
+    }
+}
+
+
+/* =====================================================================
+   Футер
+   ===================================================================== */
+
+.footer {
+    position: relative;
+    max-width: 1440px;
+    margin: 14px auto 0;
+    padding: 64px 44px 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--footer-bg);
+    color: rgba(255, 255, 255, 0.82);
+    box-shadow: var(--shadow-lift);
+    container-type: inline-size;
+}
+
+.footer-cta {
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+.footer-cta .kanji {
+    font-size: 15px;
+    letter-spacing: 0.3em;
+    color: var(--pink);
+}
+
+.footer-cta h2 {
+    margin: 10px 0 28px;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.4cqw, 60px);
+    font-weight: 500;
+    color: #fff;
+}
+
+.btn-big {
+    display: inline-block;
+    padding: 15px 46px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-pink);
+    transform: translate(var(--tx, 0px), var(--ty, 0px));
+    transition: transform 0.25s var(--ease-out), background-color 0.2s, color 0.2s;
+}
+
+.btn-big:hover {
+    background: #fff;
+    color: var(--active);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding: 48px 0;
+}
+
+.footer-logo {
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    color: #fff;
+}
+
+.footer-grid p {
+    max-width: 380px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-grid h3 {
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+}
+
+.footer-grid a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 6px;
+    padding-bottom: 1px;
+    font-size: 14px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s, color 0.2s;
+}
+
+.footer-grid a:hover {
+    background-size: 100% 1px;
+    color: #fff;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.footer-bottom .kanji {
+    font-size: 18px;
+    color: var(--pink);
+}
+
+/* огромная контурная надпись внизу */
+.footer-giant {
+    margin-bottom: -0.2em;
+    font-size: 15cqw;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+    user-select: none;
+    transition: color 0.6s;
+}
+
+.footer-giant:hover {
+    color: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =====================================================================
+   Форма записи
+   ===================================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(43, 26, 26, 0.45);
+    backdrop-filter: blur(6px);
+    animation: fade 0.3s both;
+}
+
+.modal-box {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 42px 36px 34px;
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    animation: modal-in 0.45s var(--ease-out) both;
+}
+
+.modal.closing .modal-box {
+    animation: modal-out 0.3s ease both;
+}
+
+.modal.closing .modal-backdrop {
+    animation: fade 0.3s ease reverse both;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--panel);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: rotate 0.3s, background-color 0.2s;
+}
+
+.modal-close:hover {
+    rotate: 90deg;
+    background: var(--card);
+}
+
+.modal-kanji {
+    position: absolute;
+    top: 12px;
+    right: 62px;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--pink);
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.modal h2 {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.modal h2 .kanji {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 18px;
+    color: var(--pink);
+}
+
+.modal-lead {
+    margin: 8px 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* поля с «всплывающей» подписью */
+.field {
+    position: relative;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 22px 16px 8px;
+    border: 2px solid var(--card);
+    border-radius: 12px;
+    background: var(--panel);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field select {
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8899a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.field span {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    font-size: 15px;
+    color: var(--plum);
+    pointer-events: none;
+    transition: top 0.2s, font-size 0.2s, color 0.2s, letter-spacing 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(232, 137, 154, 0.18);
+}
+
+.field input:focus + span,
+.field input:not(:placeholder-shown) + span,
+.field textarea:focus + span,
+.field textarea:not(:placeholder-shown) + span,
+.field select + span {
+    top: 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+}
+
+.field.invalid input {
+    border-color: var(--bad);
+    animation: shake 0.4s;
+}
+
+.field.invalid::after {
+    content: attr(data-error);
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--bad);
+}
+
+.modal .btn-big {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.modal-success {
+    padding: 10px 0;
+    text-align: center;
+}
+
+.success-icon {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--active));
+    color: #fff;
+    font-size: 42px;
+    box-shadow: var(--shadow-pink);
+    animation: success-pop 0.7s var(--ease-out) both;
+}
+
+
+/* =====================================================================
+   Появление при прокрутке (класс .reveal ставит script.js)
+   ===================================================================== */
+
+.reveal {
+    opacity: 0;
+    translate: 0 36px;
+    transition: opacity 0.8s ease, translate 0.8s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 0.1s);
+}
+
+.reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* у карточек свои переходы при наведении — объединяем их с появлением */
+.format-card.reveal,
+.price-card.reveal,
+.value.reveal,
+.faq-item.reveal {
+    transition:
+        opacity 0.8s ease calc(var(--i, 0) * 0.1s),
+        translate 0.8s var(--ease-out) calc(var(--i, 0) * 0.1s),
+        transform 0.25s ease-out,
+        box-shadow 0.3s;
+}
+
+
+/* =====================================================================
+   Анимации
+   ===================================================================== */
+
+@keyframes page-in {
+    from { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; translate: 0 20px; }
+}
+
+@keyframes pop {
+    from { opacity: 0; scale: 0.6; filter: blur(6px); }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes kanji-in {
+    from { opacity: 0; scale: 0.85; filter: blur(12px); }
+}
+
+@keyframes char-in {
+    from { opacity: 0; translate: 0 0.6em; filter: blur(6px); }
+}
+
+@keyframes sway-left {
+    from { transform: rotate(-0.6deg); }
+    to   { transform: rotate(1.2deg); }
+}
+
+@keyframes sway-right {
+    from { transform: rotate(179.6deg); }
+    to   { transform: rotate(180.8deg); }
+}
+
+@keyframes bob {
+    from { translate: 0 -10px; }
+    to   { translate: 0 14px; }
+}
+
+/* кнопка мягко «дышит» */
+@keyframes glow {
+    0%, 100% { box-shadow: var(--shadow-pink); }
+    50%      { box-shadow: 0 6px 30px rgba(232, 137, 154, 0.85); }
+}
+
+@keyframes shine {
+    0%        { left: -60%; }
+    30%, 100% { left: 130%; }
+}
+
+@keyframes ping {
+    0%   { box-shadow: 0 0 0 0 rgba(232, 137, 154, 0.6); }
+    100% { box-shadow: 0 0 0 10px rgba(232, 137, 154, 0); }
+}
+
+@keyframes scroll-dot {
+    0%   { opacity: 0; translate: 0 0; }
+    30%  { opacity: 1; }
+    100% { opacity: 0; translate: 0 14px; }
+}
+
+@keyframes spin {
+    to { rotate: 360deg; }
+}
+
+/* в дорожке слова повторяются дважды, поэтому сдвиг на половину зацикливается без рывка */
+@keyframes marquee {
+    to { translate: -50% 0; }
+}
+
+@keyframes rotate-border {
+    to { --angle: 360deg; }
+}
+
+@keyframes shake {
+    20%, 60% { translate: -6px 0; }
+    40%, 80% { translate: 6px 0; }
+}
+
+@keyframes bump {
+    50% { scale: 1.5; }
+}
+
+@keyframes modal-in {
+    from { opacity: 0; translate: 0 30px; scale: 0.96; }
+}
+
+@keyframes modal-out {
+    to { opacity: 0; translate: 0 20px; scale: 0.97; }
+}
+
+@keyframes success-pop {
+    0%   { scale: 0; rotate: -90deg; }
+    70%  { scale: 1.15; }
+    100% { scale: 1; rotate: 0deg; }
+}
+
+
+/* =====================================================================
+   Если в системе включено «уменьшить анимацию»
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* =====================================================================
+   Планшеты
+   ===================================================================== */
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 26px;
+    }
+
+    .stat:nth-child(3)::before {
+        display: none;
+    }
+
+    /* путь ученика — вертикально, линия слева */
+    .path-list {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .path-list::before,
+    .path-list::after {
+        top: 32px;
+        bottom: 32px;
+        left: 31px;
+        right: auto;
+        width: 2px;
+        height: auto;
+    }
+
+    .path-list::after {
+        background: linear-gradient(180deg, var(--pink), var(--active));
+        transform: scaleY(var(--line, 0));
+        transform-origin: top;
+    }
+
+    .path-step {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 18px;
+        align-items: start;
+        text-align: left;
+    }
+
+    .step-num {
+        margin: 0;
+    }
+
+    .path-step h3 {
+        margin-top: 8px;
+    }
+
+    .quiz {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+        width: min(460px, 100%);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    .hero-vertical {
+        display: none;
+    }
+}
+
+
+/* =====================================================================
+   Телефоны
+   ===================================================================== */
+
+@media (max-width: 640px) {
+    body {
+        padding: 0;
+    }
+
+    .panel {
+        padding: 16px 10px;
+        border-radius: 0;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 5px 12px;
+        font-size: 11px;
+    }
+
+    .float-nav {
+        top: 8px;
+        gap: 4px;
+        max-width: calc(100% - 16px);
+        padding: 5px;
+    }
+
+    .hero {
+        min-height: 600px;
+        border-radius: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 9cqw, 40px);
+    }
+
+    .greeting {
+        top: 29%;
+        font-size: 11px;
+    }
+
+    .hero-sub {
+        width: 90%;
+        white-space: normal;
+        text-align: center;
+        letter-spacing: 0.15em;
+    }
+
+    .hero .btn {
+        padding: 10px 36px;
+        font-size: 11px;
+    }
+
+    .hero-link {
+        top: 67%;
+        font-size: 12px;
+    }
+
+    .hero .hero-text {
+        left: 16px;
+        right: 16px;
+        max-width: none;
+        font-size: 11.5px;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .stats,
+    .formats,
+    .path,
+    .quiz,
+    .marquee,
+    .why,
+    .haiku,
+    .footer {
+        border-radius: 0;
+    }
+
+    .stats {
+        padding: 28px 10px;
+    }
+
+    .formats {
+        padding: 24px 0 24px 16px;
+    }
+
+    .formats h2 {
+        font-size: 24px;
+    }
+
+    .format-card {
+        flex-basis: 250px;
+    }
+
+    .path {
+        padding: 32px 16px 38px;
+    }
+
+    .quiz {
+        padding: 32px 16px;
+    }
+
+    .quiz-card {
+        padding: 22px 16px;
+    }
+
+    .quiz-char {
+        font-size: 96px;
+    }
+
+    .quiz-keys {
+        display: none;
+    }
+
+    .marquee span {
+        font-size: 15px;
+    }
+
+    .why {
+        min-height: 460px;
+        padding: 22px 18px;
+    }
+
+    .haiku {
+        flex-direction: column;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .haiku-ru .eyebrow {
+        justify-content: center;
+    }
+
+    .footer {
+        padding: 46px 20px 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        top: auto;
+        right: 14px;
+        bottom: 74px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .page-head {
+        margin: 40px auto 34px;
+    }
+
+    .intro {
+        width: 100%;
+        margin: 30px 0 0;
+    }
+
+    .intro h1 {
+        font-size: 24px;
+    }
+
+    .intro p {
+        font-size: 13px;
+    }
+
+    .courses {
+        width: min(380px, 100%);
+        margin-top: 40px;
+    }
+
+    .course {
+        padding: 24px 14px;
+    }
+
+    .course h2 {
+        font-size: 19px;
+    }
+
+    .course h3 {
+        font-size: 13px;
+    }
+
+    .course p {
+        font-size: 12px;
+    }
+
+    .flower-1,
+    .flower-2,
+    .flower-3,
+    .flower-4 {
+        opacity: 0.5;
+    }
+
+    .about {
+        gap: 36px;
+    }
+
+    .contacts {
+        font-size: 16px;
+    }
+
+    .price-card {
+        flex-basis: 100%;
+    }
+
+    .modal {
+        place-items: end center;
+        padding: 0;
+    }
+
+    .modal-box {
+        max-height: 92vh;
+        padding: 36px 20px 26px;
+        border-radius: 22px 22px 0 0;
+    }
+}
+
+
+/* =====================================================================
+   3D-версия: сцена Three.js под страницей, блоки — матовое стекло
+   (класс .webgl ставит scene.js, если 3D запустилось)
+   ===================================================================== */
+
+:root {
+    --sky-top: #fdf6f7;
+    --sky-bottom: #ead8db;
+    --glass-surface: rgba(255, 255, 255, 0.72);
+    --glass-panel: rgba(233, 222, 221, 0.7);
+}
+
+:root[data-theme="night"] {
+    --sky-top: #2d1a31;
+    --sky-bottom: #1c1120;
+    --glass-surface: rgba(42, 26, 34, 0.7);
+    --glass-panel: rgba(33, 20, 25, 0.68);
+}
+
+.scene3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+}
+
+.webgl .page,
+.webgl .footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* первый экран прозрачный — за ним видно 3D-дерево вместо картинок веток */
+.webgl .hero {
+    background: transparent;
+    box-shadow: none;
+}
+
+.webgl .branch-left,
+.webgl .branch-right {
+    display: none;
+}
+
+.webgl .hero-kanji {
+    opacity: calc(var(--kanji-opacity) * 0.8);
+}
+
+.webgl .stats,
+.webgl .path,
+.webgl .quiz-card,
+.webgl .price-card:not(.featured),
+.webgl .faq-item,
+.webgl .value {
+    background: var(--glass-surface);
+    backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.webgl .formats,
+.webgl .quiz,
+.webgl .haiku,
+.webgl .panel {
+    background: var(--glass-panel);
+    backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.webgl .format-card {
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+
+/* на телефоне размытие тяжёлое — делаем стекло чуть плотнее и без blur */
+@media (max-width: 640px) {
+    .webgl .stats,
+    .webgl .path,
+    .webgl .quiz-card,
+    .webgl .price-card:not(.featured),
+    .webgl .faq-item,
+    .webgl .value,
+    .webgl .formats,
+    .webgl .quiz,
+    .webgl .haiku,
+    .webgl .panel {
+        backdrop-filter: none;
+    }
+
+    :root {
+        --glass-surface: rgba(255, 255, 255, 0.86);
+        --glass-panel: rgba(233, 222, 221, 0.86);
+    }
+
+    :root[data-theme="night"] {
+        --glass-surface: rgba(42, 26, 34, 0.86);
+        --glass-panel: rgba(33, 20, 25, 0.86);
+    }
+}
+/* на телефоне текст первого экрана — на лёгкой стеклянной подложке поверх 3D */
+@media (max-width: 640px) {
+    .webgl .hero .hero-text {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--glass);
+        backdrop-filter: blur(8px);
+    }
+}
+/* подписи первого экрана читаются и поверх кроны */
+.webgl .hero-sub,
+.webgl .hero-link {
+    text-shadow: 0 0 8px var(--panel), 0 0 18px var(--panel);
+}

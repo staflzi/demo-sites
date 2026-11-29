@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sakura Lab 3D — школа японского языка</title>
+  <meta name="description" content="Sakura Lab — школа японского языка: индивидуальные занятия, мини-группы до 6 человек, интенсивы и разговорный клуб.">
+  <meta name="theme-color" content="#cdb7b7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+  <!-- До загрузки стилей: включаем ночную тему (если выбрана) и заставку (раз за сессию),
+       чтобы страница не мигнула не той темой -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("sakura-theme");
+      if (theme === "night") document.documentElement.dataset.theme = "night";
+      if (!sessionStorage.getItem("sakura-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-intro");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Noto+Serif+JP:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===================== СЛУЖЕБНЫЕ ЭЛЕМЕНТЫ ===================== -->
+
+  <!-- Заставка: кисть рисует круг энсо -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="enso" viewBox="0 0 200 200">
+        <path d="M140 30.7 A80 80 0 1 0 161.3 48.6" pathLength="1" />
+      </svg>
+      <span class="kanji preloader-kanji">桜</span>
+      <span class="preloader-text">SAKURA LAB</span>
+    </div>
+  </div>
+
+  <!-- Шторка при смене страниц -->
+  <div class="curtain" aria-hidden="true"><span class="kanji">桜</span></div>
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Ночная сакура" data-magnetic>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+  </button>
+
+  <button class="to-top" type="button" aria-label="Наверх" data-magnetic>↑</button>
+
+
+  <!-- ===================== ГЛАВНАЯ ===================== -->
+  <main class="page" id="home" data-kanji="桜">
+
+    <header class="hero">
+      <div class="deco branch-left" aria-hidden="true"></div>
+      <div class="deco branch-right" aria-hidden="true"></div>
+      <span class="kanji hero-kanji" aria-hidden="true">桜</span>
+      <p class="hero-vertical" aria-hidden="true">日本語教室・サクラ・ラボ</p>
+
+      <nav aria-label="Главное меню">
+        <a href="#home">главная</a>
+        <a href="#about">о нас</a>
+        <a href="#groups">группы</a>
+        <a href="#prices">стоимость</a>
+        <a href="#">команды</a>
+        <a href="#">отзывы</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <p class="greeting"><span class="kanji" lang="ja">こんにちは</span> · добрый день</p>
+      <h1>SAKURA LAB</h1>
+      <p class="hero-sub"><span lang="ja">日本語を楽しく</span> · японский с удовольствием</p>
+      <button class="btn" type="button" data-signup="" data-magnetic>ЗАПИСАТЬСЯ</button>
+      <a class="hero-link" href="#quiz">или попробуйте мини-урок →</a>
+
+      <p class="hero-text">
+        Изучайте японский без стресса и с удовольствием в кругу единомышленников.
+        Мы берем на себя все сложности грамматики, окружая вас заботой и постоянной
+        поддержкой, чтобы вы заговорили легко и естественно
+      </p>
+
+      <a class="scroll-hint" href="#stats" aria-label="Листать вниз"><span></span></a>
+    </header>
+
+
+    <!-- Цифры -->
+    <section class="stats" id="stats" aria-label="Sakura Lab в цифрах">
+      <div class="stat">
+        <span class="stat-num"><span data-count="5">5</span></span>
+        <span class="stat-label">форматов обучения</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><small>до </small><span data-count="6">6</span></span>
+        <span class="stat-label">человек в мини-группе</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><span data-count="46">46</span></span>
+        <span class="stat-label">знаков хираганы — выучите все</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><span data-count="2">2</span></span>
+        <span class="stat-label">недели на азбуки в марафоне</span>
+      </div>
+    </section>
+
+
+    <!-- Форматы -->
+    <section class="formats" id="formats">
+      <p class="eyebrow"><span class="kanji" lang="ja">形式</span>форматы</p>
+      <h2>ФОРМАТЫ ЗАНЯТИЙ</h2>
+
+      <div class="formats-row">
+        <article class="format-card" data-tilt>
+          <h3>Индивидуальные занятия</h3>
+          <div class="icon" aria-hidden="true">👤</div>
+          <p>Для тех, кто ценит своё время: учитесь в удобном темпе и по гибкому графику</p>
+          <p>Максимум внимания: преподаватель фокусируется только на вашем прогрессе и произношении</p>
+          <p>Персональный путь: программа адаптируется под ваши цели — от переезда в Японию до чтения манги.</p>
+          <button class="join" type="button" data-signup="Индивидуальные занятия">Присоединиться</button>
+        </article>
+
+        <article class="format-card" data-tilt>
+          <h3>Групповые курсы</h3>
+          <div class="icon" aria-hidden="true">👥</div>
+          <p>Командный дух: обучение в мини-группах (до 6 человек), где комфортно каждому.</p>
+          <p>Живая практика: много разговорных упражнений и преодоление языкового барьера через общение.</p>
+          <p>Поддерживающая среда: находите друзей-единомышленников и прогрессируйте вместе.</p>
+          <button class="join" type="button" data-signup="Групповые курсы">Присоединиться</button>
+        </article>
+
+        <article class="format-card" data-tilt>
+          <h3>Интенсивный марафон</h3>
+          <div class="icon" aria-hidden="true">⚡</div>
+          <p>Быстрый старт: освойте базу (хирагану и катакану) всего за пару недель.</p>
+          <p>Погружение в среду: ежедневные короткие задания, которые не дают остыть.</p>
+          <p>Идеально подходит для поездки или важного теста.</p>
+          <button class="join" type="button" data-signup="Интенсивный марафон">Присоединиться</button>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- Путь ученика: линия дорисовывается при прокрутке -->
+    <section class="path" id="path">
+      <p class="eyebrow"><span class="kanji" lang="ja">道</span>путь ученика</p>
+      <h2 class="section-title">От первого знака до свободной речи</h2>
+      <p class="section-lead">Четыре шага, которые мы пройдём вместе — в вашем темпе и без стресса.</p>
+
+      <ol class="path-list">
+        <li class="path-step">
+          <span class="step-num kanji" aria-hidden="true">一</span>
+          <div>
+            <h3>Знакомство</h3>
+            <p>Узнаём ваши цели и уровень, подбираем формат и преподавателя.</p>
+          </div>
+        </li>
+        <li class="path-step">
+          <span class="step-num kanji" aria-hidden="true">二</span>
+          <div>
+            <h3>Азбуки</h3>
+            <p>Хирагана и катакана — основа чтения. На марафоне — всего за пару недель.</p>
+          </div>
+        </li>
+        <li class="path-step">
+          <span class="step-num kanji" aria-hidden="true">三</span>
+          <div>
+            <h3>Первые диалоги</h3>
+            <p>Грамматика без зубрёжки: строим фразы, которые сразу пригодятся в жизни.</p>
+          </div>
+        </li>
+        <li class="path-step">
+          <span class="step-num kanji" aria-hidden="true">四</span>
+          <div>
+            <h3>Свободная речь</h3>
+            <p>Разговорный клуб: аниме, традиции и современная Япония — уже на японском.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+
+    <!-- Мини-урок -->
+    <section class="quiz" id="quiz">
+      <span class="kanji quiz-bg-kanji" aria-hidden="true">練習</span>
+
+      <div class="quiz-intro">
+        <p class="eyebrow"><span class="kanji" lang="ja">練習</span>мини-урок</p>
+        <h2 class="section-title">Угадайте хирагану</h2>
+        <p class="section-lead">
+          Хирагана — первая японская азбука, в ней 46 основных знаков.
+          Попробуйте прочитать знак и соберите серию правильных ответов!
+        </p>
+        <div class="quiz-score">
+          <span>Счёт: <b data-score>0</b></span>
+          <span>Серия: <b data-streak>0</b> 🔥</span>
+          <span>Лучшая серия: <b data-best>0</b></span>
+        </div>
+        <p class="quiz-keys">Можно отвечать клавишами 1–4</p>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-char" lang="ja">あ</div>
+        <p class="quiz-hint">Как читается этот знак?</p>
+        <div class="quiz-options"></div>
+        <p class="quiz-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+
+    <!-- Бегущие строки с японскими словами -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>桜 сакура</span><span>言葉 слово</span><span>友達 друг</span><span>夢 мечта</span>
+        <span>学ぶ учиться</span><span>心 сердце</span><span>春 весна</span><span>話す говорить</span>
+        <span>桜 сакура</span><span>言葉 слово</span><span>友達 друг</span><span>夢 мечта</span>
+        <span>学ぶ учиться</span><span>心 сердце</span><span>春 весна</span><span>話す говорить</span>
+      </div>
+      <div class="marquee-track alt">
+        <span>ありがとう спасибо</span><span>こんにちは здравствуйте</span><span>日本 Япония</span><span>先生 учитель</span>
+        <span>猫 кошка</span><span>雨 дождь</span><span>山 гора</span><span>花 цветок</span>
+        <span>ありがとう спасибо</span><span>こんにちは здравствуйте</span><span>日本 Япония</span><span>先生 учитель</span>
+        <span>猫 кошка</span><span>雨 дождь</span><span>山 гора</span><span>花 цветок</span>
+      </div>
+    </div>
+
+
+    <!-- Почему: слова «загораются» по мере прокрутки -->
+    <section class="why" id="why">
+      <div class="why-bg" aria-hidden="true"></div>
+      <h2>Почему Sakura Lab?</h2>
+      <p>Никаких старых учебников — только современный японский для жизни, общения и любимого аниме в оригинале</p>
+    </section>
+
+
+    <!-- Хайку Кобаяси Иссы (XVIII–XIX век) -->
+    <section class="haiku" id="haiku">
+      <p class="kanji haiku-jp" lang="ja">花の陰<br>あかの他人は<br>なかりけり</p>
+      <div class="haiku-ru">
+        <p class="eyebrow"><span class="kanji" lang="ja">俳句</span>хайку</p>
+        <blockquote>
+          В тени цветущей сакуры<br>
+          совсем чужих людей<br>
+          не бывает.
+        </blockquote>
+        <span class="haiku-author">— Кобаяси Исса</span>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================== О НАС ===================== -->
+  <main class="page panel about" id="about" data-kanji="私" hidden>
+
+    <nav aria-label="Главное меню">
+      <a href="#home">главная</a>
+      <a href="#about">о нас</a>
+      <a href="#groups">группы</a>
+      <a href="#prices">стоимость</a>
+      <a href="#">команды</a>
+      <a href="#">отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="page-head">
+      <span class="kanji" aria-hidden="true">私たち</span>
+      <h1>О нас</h1>
+      <p>Школа японского языка: индивидуальные занятия, мини-группы до 6 человек, интенсивы и разговорный клуб.</p>
+    </div>
+
+    <div class="contacts">
+      <div>
+        <a href="tel:+34757486475887">t:347 57486 47588 7</a><br>
+        <a href="mailto:sakura.lab@gmail.com">mail: sakura.lab@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="values">
+      <article class="value">
+        <span class="kanji" aria-hidden="true">楽</span>
+        <h3>Без стресса</h3>
+        <p>Учимся с удовольствием — в своём темпе и в кругу единомышленников.</p>
+      </article>
+      <article class="value">
+        <span class="kanji" aria-hidden="true">心</span>
+        <h3>Забота</h3>
+        <p>Берём на себя сложности грамматики и всегда на связи, если нужна помощь.</p>
+      </article>
+      <article class="value">
+        <span class="kanji" aria-hidden="true">話</span>
+        <h3>Живой язык</h3>
+        <p>Современный японский для жизни, общения и любимого аниме в оригинале.</p>
+      </article>
+    </div>
+
+    <a class="back" href="#home">вернуться на главную страницу</a>
+
+  </main>
+
+
+  <!-- ===================== ГРУППЫ ===================== -->
+  <main class="page panel" id="groups" data-kanji="組" hidden>
+
+    <div class="deco flower-1" aria-hidden="true"></div>
+    <div class="deco flower-2" aria-hidden="true"></div>
+    <div class="deco flower-3" aria-hidden="true"></div>
+    <div class="deco flower-4" aria-hidden="true"></div>
+
+    <nav aria-label="Главное меню">
+      <a href="#home">главная</a>
+      <a href="#about">о нас</a>
+      <a href="#groups">группы</a>
+      <a href="#prices">стоимость</a>
+      <a href="#">команды</a>
+      <a href="#">отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="intro">
+      <h1>Почему стоит начать именно сейчас?</h1>
+      <p><b>Актуальные методики:</b> Используем современные учебники и живой разговорный язык.</p>
+      <p><b>Поддержка:</b> Мы всегда на связи, чтобы помочь с трудными иероглифами или грамматикой.</p>
+      <p><b>Комьюнити:</b> Вы становитесь частью сообщества людей, влюбленных в Японию.</p>
+    </div>
+
+    <div class="courses">
+
+      <section class="course">
+        <span class="course-num kanji" aria-hidden="true">一</span>
+        <h2>Индивидуальное обучение</h2>
+        <h3>Ваш темп — ваш результат.</h3>
+        <p>
+          Мы поможем вам подобрать идеального наставника, с которым обучение превратится
+          в приятное хобби. Программа полностью адаптируется под ваши цели: от подготовки
+          к переезду в Японию до разбора текстов любимых песен.
+          Весь фокус внимания учителя — только на вас.
+        </p>
+      </section>
+
+      <section class="course">
+        <span class="course-num kanji" aria-hidden="true">二</span>
+        <h2>Групповые курсы (до 6 человек)</h2>
+        <h3>Учитесь в компании единомышленников.</h3>
+        <p>
+          Оптимальный баланс между вниманием преподавателя и практикой в группе.
+          Маленький формат (всего до 6 человек) позволяет каждому активно участвовать
+          в обсуждениях, не чувствуя дискомфорта. Идеально для тех, кто любит социальное
+          взаимодействие и здоровую конкуренцию.
+        </p>
+      </section>
+
+      <section class="course">
+        <span class="course-num kanji" aria-hidden="true">三</span>
+        <h2>Интенсивный марафон</h2>
+        <h3>Быстро — это медленно, но без перерывов</h3>
+        <p>
+          Формат для тех, кто готов к мощному рывку и полному погружению в язык.
+          Марафон — это концентрация пользы: минимум лишней теории и максимум актуальной
+          практики. Программа рассчитана на быстрый прогресс за короткий срок, помогая
+          за несколько недель освоить объём знаний, на который обычно уходят месяцы.
+          Это лучший способ дисциплинировать себя и увидеть реальный результат здесь и сейчас.
+        </p>
+      </section>
+
+      <section class="course">
+        <span class="course-num kanji" aria-hidden="true">四</span>
+        <h2>Разговорный клуб</h2>
+        <h3>Слова — это ключи, открывающие сердца</h3>
+        <p>
+          Здесь мы ломаем языковой барьер и учимся говорить естественно. На встречах клуба
+          нет скучных учебников — только живое обсуждение аниме, традиций и современной
+          жизни Японии. Вы познакомитесь с актуальным сленгом, научитесь понимать живую
+          речь на слух и начнёте выражать свои мысли без страха совершить ошибку.
+          Это пространство для общения, где японский становится вашим вторым языком.
+        </p>
+      </section>
+
+      <section class="course">
+        <span class="course-num kanji" aria-hidden="true">五</span>
+        <h2>Самостоятельный курс</h2>
+        <h3>Твоё сердце — твой лучший учитель</h3>
+        <p>
+          Идеальный вариант для тех, кто ценит автономность и хочет учиться в своём ритме.
+          Вы получаете доступ к чётко структурированной базе знаний: видеоурокам,
+          конспектам и тестам. Программа составлена так, чтобы вы могли эффективно осваивать
+          язык без привязки к расписанию. Все материалы всегда под рукой, что позволяет
+          заниматься в любое время и в любом удобном для вас месте.
+        </p>
+      </section>
+
+    </div>
+
+    <a class="back" href="#home">вернуться на главную страницу</a>
+  </main>
+
+
+  <!-- ===================== СТОИМОСТЬ ===================== -->
+  <!-- Цены — примеры, замените на свои -->
+  <main class="page panel" id="prices" data-kanji="価" hidden>
+
+    <nav aria-label="Главное меню">
+      <a href="#home">главная</a>
+      <a href="#about">о нас</a>
+      <a href="#groups">группы</a>
+      <a href="#prices">стоимость</a>
+      <a href="#">команды</a>
+      <a href="#">отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="page-head">
+      <span class="kanji" aria-hidden="true">価格</span>
+      <h1>Стоимость обучения</h1>
+      <p>Выберите формат, который подходит именно вам</p>
+    </div>
+
+    <div class="prices-row">
+      <article class="price-card" data-tilt>
+        <h2>Самостоятельный</h2>
+        <div class="price">1 500 ₽<small> / мес</small></div>
+        <ul>
+          <li>Видеоуроки и конспекты</li>
+          <li>Тесты после каждой темы</li>
+          <li>Учитесь в любое время</li>
+        </ul>
+        <button class="price-btn" type="button" data-signup="Самостоятельный курс">Записаться</button>
+      </article>
+
+      <article class="price-card featured" data-tilt>
+        <span class="badge">популярный</span>
+        <h2>Мини-группа</h2>
+        <div class="price">4 900 ₽<small> / мес</small></div>
+        <ul>
+          <li>До 6 человек в группе</li>
+          <li>8 занятий в месяц</li>
+          <li>Разговорный клуб в подарок</li>
+        </ul>
+        <button class="price-btn" type="button" data-signup="Групповые курсы">Записаться</button>
+      </article>
+
+      <article class="price-card" data-tilt>
+        <h2>Индивидуально</h2>
+        <div class="price">1 200 ₽<small> / урок</small></div>
+        <ul>
+          <li>Программа под ваши цели</li>
+          <li>Гибкое расписание</li>
+          <li>Всё внимание — вам</li>
+        </ul>
+        <button class="price-btn" type="button" data-signup="Индивидуальные занятия">Записаться</button>
+      </article>
+    </div>
+
+    <p class="prices-help">
+      Не знаете, что выбрать?
+      <button class="link-btn" type="button" data-signup="Пока не знаю — помогите выбрать">Поможем подобрать формат</button>
+    </p>
+
+    <a class="back" href="#home">вернуться на главную страницу</a>
+  </main>
+
+
+  <!-- ===================== FAQ ===================== -->
+  <main class="page panel" id="faq" data-kanji="問" hidden>
+
+    <nav aria-label="Главное меню">
+      <a href="#home">главная</a>
+      <a href="#about">о нас</a>
+      <a href="#groups">группы</a>
+      <a href="#prices">стоимость</a>
+      <a href="#">команды</a>
+      <a href="#">отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="page-head">
+      <span class="kanji" aria-hidden="true">質問</span>
+      <h1>Частые вопросы</h1>
+      <p>Не нашли ответ — просто напишите нам</p>
+    </div>
+
+    <!-- name="faq": открыт только один вопрос за раз -->
+    <div class="faq-list">
+      <details class="faq-item" name="faq">
+        <summary>С какого уровня можно начать?</summary>
+        <p>С нуля. Мы начинаем с хираганы и катаканы и постепенно переходим к грамматике и разговору.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Сколько человек в группе?</summary>
+        <p>Не больше шести — так у каждого остаётся время поговорить на занятии.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Чем марафон отличается от обычного курса?</summary>
+        <p>Марафон — короткий интенсив с ежедневными заданиями: за пару недель вы осваиваете базу, на которую обычно уходят месяцы.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Нужно ли покупать учебники?</summary>
+        <p>Нет, все материалы мы даём сами: конспекты, видеоуроки и тесты.</p>
+      </details>
+      <details class="faq-item" name="faq">
+        <summary>Как записаться?</summary>
+        <p>Нажмите «Записаться» в любом месте сайта и оставьте контакты — или позвоните нам, номер на странице «о нас».</p>
+      </details>
+    </div>
+
+    <a class="back" href="#home">вернуться на главную страницу</a>
+  </main>
+
+
+  <!-- ===================== ФУТЕР (на всех страницах) ===================== -->
+  <footer class="footer">
+    <div class="footer-cta">
+      <p class="kanji" lang="ja">一緒に学びましょう</p>
+      <h2>Начнём учиться вместе?</h2>
+      <button class="btn-big" type="button" data-signup="" data-magnetic>Записаться на занятие</button>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">SAKURA LAB</span>
+        <p>Школа японского языка: индивидуальные занятия, мини-группы до 6 человек, интенсивы и разговорный клуб.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#groups">Группы</a>
+        <a href="#prices">Стоимость</a>
+        <a href="#faq">FAQ</a>
+        <a href="#quiz">Мини-урок</a>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <a href="tel:+34757486475887">t:347 57486 47588 7</a>
+        <a href="mailto:sakura.lab@gmail.com">sakura.lab@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Sakura Lab</span>
+      <span class="kanji" aria-hidden="true">桜</span>
+      <span>сделано с любовью к Японии</span>
+    </div>
+
+    <div class="footer-giant" aria-hidden="true">SAKURA LAB</div>
+  </footer>
+
+
+  <!-- ===================== ФОРМА ЗАПИСИ ===================== -->
+  <div class="modal" id="signup" hidden>
+    <div class="modal-backdrop" data-close></div>
+
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+      <button class="modal-close" type="button" aria-label="Закрыть" data-close>×</button>
+      <span class="kanji modal-kanji" aria-hidden="true">申込</span>
+
+      <div class="modal-form-view">
+        <h2 id="signup-title">Запись на занятие</h2>
+        <p class="modal-lead">Оставьте контакты — и мы подберём удобное время.</p>
+
+        <form novalidate>
+          <label class="field" data-error="Как к вам обращаться?">
+            <input name="name" type="text" placeholder=" " autocomplete="name" required>
+            <span>Ваше имя</span>
+          </label>
+          <label class="field" data-error="Оставьте телефон или ник в Telegram">
+            <input name="contact" type="text" placeholder=" " autocomplete="tel" required>
+            <span>Телефон или Telegram</span>
+          </label>
+          <label class="field">
+            <select name="format">
+              <option>Пока не знаю — помогите выбрать</option>
+              <option>Индивидуальные занятия</option>
+              <option>Групповые курсы</option>
+              <option>Интенсивный марафон</option>
+              <option>Разговорный клуб</option>
+              <option>Самостоятельный курс</option>
+            </select>
+            <span>Формат</span>
+          </label>
+          <label class="field">
+            <textarea name="comment" rows="3" placeholder=" "></textarea>
+            <span>Комментарий (необязательно)</span>
+          </label>
+          <button class="btn-big" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+
+      <!-- Сайт без сервера: заявка уходит письмом из почты посетителя -->
+      <div class="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">✿</div>
+        <h2><span class="kanji" lang="ja">もう少し!</span> Почти готово, <span data-name></span>!</h2>
+        <p class="modal-lead">
+          Мы собрали письмо с вашей заявкой — нажмите кнопку, оно откроется в почте.
+          Останется только отправить.
+        </p>
+        <a class="btn-big" href="mailto:sakura.lab@gmail.com" data-mailto>Открыть письмо</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3D: Three.js r128 (глобальный THREE) и постобработка для свечения, потом сайт, потом сцена -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="script.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
