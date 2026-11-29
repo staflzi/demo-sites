@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Koci Gaj · Kawiarnia z kotami Zamość</title>
+  <meta name="description" content="Kawiarnia Koci Gaj w Zamościu: kawa, domowy sernik i koty z historią. Menu, zasady wizyty i rezerwacja stolika.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Koci Gaj · Kawiarnia z kotami w Zamościu">
+  <meta property="og:description" content="Kawa, sernik i mruczenie. 4,9 ★ w Google.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1494256997604-768d1f608cac?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#24382a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="paw" aria-hidden="true">🐾</span> Koci <span>Gaj</span></a>
+    <nav class="nav-links">
+      <a href="#koty">Koty</a>
+      <a href="#zasady">Zasady</a>
+      <a href="#menu">Menu</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#rezerwacja" class="btn btn-small">Zarezerwuj</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <!-- las jak na ścianach kawiarni -->
+      <svg class="forest" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="far">
+          <path d="M80 600 V230 C 60 180, 110 150, 90 100 C 140 130, 120 190, 110 240 V600Z"/>
+          <path d="M420 600 V260 C 400 200, 450 170, 430 110 C 480 150, 460 210, 450 270 V600Z"/>
+          <path d="M980 600 V250 C 960 190, 1010 160, 990 100 C 1040 140, 1020 200, 1010 260 V600Z"/>
+          <path d="M1320 600 V240 C 1300 180, 1350 150, 1330 90 C 1380 130, 1360 190, 1350 250 V600Z"/>
+          <ellipse cx="100" cy="190" rx="130" ry="90"/><ellipse cx="440" cy="200" rx="150" ry="100"/>
+          <ellipse cx="1000" cy="190" rx="160" ry="95"/><ellipse cx="1340" cy="180" rx="140" ry="90"/>
+          <ellipse cx="720" cy="230" rx="170" ry="80"/>
+        </g>
+        <g class="near">
+          <path d="M240 600 V300 C 220 240, 280 200, 250 140 L 300 150 C 290 210, 300 250, 290 300 V600Z"/>
+          <path d="M1180 600 V280 C 1160 220, 1220 180, 1190 120 L 1240 130 C 1230 190, 1240 230, 1230 280 V600Z"/>
+          <ellipse cx="270" cy="180" rx="180" ry="110"/><ellipse cx="1210" cy="160" rx="190" ry="120"/>
+        </g>
+      </svg>
+      <!-- gałęzie pod sufitem z lampionami -->
+      <svg class="branches" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 40 C 200 10, 360 70, 560 36 S 900 10, 1100 48 S 1360 20, 1460 44" />
+        <path d="M300 52 C 330 80, 350 90, 390 96" /><path d="M820 30 C 850 60, 880 70, 920 70" /><path d="M1180 46 C 1200 80, 1230 92, 1270 94" />
+      </svg>
+      <div class="lanterns" aria-hidden="true">
+        <span class="lantern l1"><i></i></span><span class="lantern l2"><i></i></span><span class="lantern l3"><i></i></span>
+      </div>
+      <div class="leaves" id="leaves" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#rezerwacja" class="btn">Zarezerwuj stolik</a>
+            <a href="#zasady" class="btn btn-ghost">Zasady wizyty</a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+        <div class="hero-visual">
+          <!-- kot, który zagląda i patrzy za kursorem -->
+          <svg class="peek" id="peek" viewBox="0 0 220 130" aria-hidden="true">
+            <g class="tail"><path d="M182 118 C 214 112, 222 76, 200 56" /></g>
+            <path class="ear l" d="M52 64 L60 14 L92 46 Z"/>
+            <path class="ear r" d="M168 64 L160 14 L128 46 Z"/>
+            <path class="ear-in l" d="M60 52 L64 26 L82 44 Z"/>
+            <path class="ear-in r" d="M160 52 L156 26 L138 44 Z"/>
+            <ellipse class="head" cx="110" cy="92" rx="70" ry="56"/>
+            <g class="eye" id="eyeL"><ellipse cx="82" cy="88" rx="13" ry="15" class="eye-w"/><ellipse cx="82" cy="90" rx="6" ry="10" class="pupil"/></g>
+            <g class="eye" id="eyeR"><ellipse cx="138" cy="88" rx="13" ry="15" class="eye-w"/><ellipse cx="138" cy="90" rx="6" ry="10" class="pupil"/></g>
+            <path class="nose" d="M104 108 L116 108 L110 115 Z"/>
+            <path class="whisk" d="M60 108 L28 102 M60 114 L28 118 M160 108 L192 102 M160 114 L192 118"/>
+            <ellipse class="paw-l" cx="70" cy="128" rx="20" ry="11"/>
+            <ellipse class="paw-r" cx="150" cy="128" rx="20" ry="11"/>
+          </svg>
+          <div class="photo"><img id="heroImg" alt="Kot pod kocem"></div>
+          <span class="bubble" id="bubble">mrrr… 💛</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+
+    <!-- KOTY -->
+    <section class="section" id="koty">
+      <div class="container">
+        <p class="eyebrow">Mieszkańcy</p>
+        <h2>Poznaj nasze <em>koty</em></h2>
+        <p class="lead">Każdy kot ma swoją historię. Chętnie opowiemy ją przy kawie.</p>
+        <div class="cats" id="cats"></div>
+        <p class="note" id="catsNote"></p>
+      </div>
+    </section>
+
+    <!-- ZASADY -->
+    <section class="section section-alt" id="zasady">
+      <div class="paws" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container">
+        <p class="eyebrow">Zanim przyjdziesz</p>
+        <h2>Zasady wizyty <em>u kotów</em></h2>
+        <div class="rules" id="rules"></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section" id="menu">
+      <div class="container narrow-wide chalk">
+        <p class="eyebrow">Karta</p>
+        <h2>Menu z tablicy</h2>
+        <div class="tabs" id="menuTabs" role="tablist"></div>
+        <div class="menu-list" id="menuItems"></div>
+        <p class="note" id="menuNote"></p>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-label="Galeria"></section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią goście</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- REZERWACJA -->
+    <section class="section section-alt" id="rezerwacja">
+      <div class="container narrow">
+        <p class="eyebrow">Rezerwacja</p>
+        <h2>Zarezerwuj stolik</h2>
+        <p class="lead">Wybierz dzień i godzinę. Koty już czekają (no, może śpią).</p>
+        <form class="booking" id="booking" novalidate>
+          <div class="field">
+            <span class="field-label">Ile osób?</span>
+            <div class="guests" id="guests"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Dzień</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Godzina <span id="slotsInfo"></span></span>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Godzina"></div>
+          </div>
+          <div class="row">
+            <label>Imię
+              <input type="text" id="fName" autocomplete="given-name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="fFirst"> To nasza pierwsza wizyta, opowiedzcie nam o kotach</label>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij prośbę o rezerwację</button>
+        </form>
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe 🐾</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS z rezerwacją</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Zapraszamy</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <div class="hero-actions"><a class="btn btn-ghost" id="contactCall"></a></div>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#rezerwacja">Zarezerwuj</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
