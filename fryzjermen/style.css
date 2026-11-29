@@ -338,3 +338,6 @@ html, body { overflow-x: clip; }
 .owner-card li:nth-child(n+4) { display: list-item; }
 @media (max-width: 860px) { .owner-card { width: auto; } }
 .field-label { display: block; }
+
+/* atrybut hidden zawsze ukrywa (formularz po wysłaniu) */
+[hidden] { display: none !important; }

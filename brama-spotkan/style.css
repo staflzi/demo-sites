@@ -366,3 +366,6 @@ h2 em, h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
   .reveal { opacity: 1; transform: none; }
 }
 .field-label { display: block; }
+
+/* atrybut hidden zawsze ukrywa (formularz po wysłaniu) */
+[hidden] { display: none !important; }

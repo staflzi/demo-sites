@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kwiaciarnia Irys · Kwiaty i bukiety Zamość</title>
+  <meta name="description" content="Kwiaciarnia Irys w Zamościu: świeże kwiaty, bukiety od ręki, wianki i kwiaty na pogrzeb. Zamówienie bukietu online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kwiaciarnia Irys · Bukiety w Zamościu">
+  <meta property="og:description" content="Wybierz bukiet i budżet, napisz bilecik. 4,7 ★ w Google.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#f8eeea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" id="logo"></a>
+    <nav class="nav-links">
+      <a href="#bukiety">Bukiety</a>
+      <a href="#inspiracja">Na zamówienie</a>
+      <a href="#pogrzeb">Na pogrzeb</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#zamow" class="btn btn-small">Zamów bukiet</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#zamow" class="btn">Zamów bukiet</a>
+            <a href="#bukiety" class="btn btn-ghost">Zobacz bukiety</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg class="stem" viewBox="0 0 120 400" aria-hidden="true"><path d="M60 400 C 40 300, 90 240, 55 150 S 70 40, 62 0"/><path class="leaf" d="M58 250 C 20 230, 10 200, 30 185 C 50 200, 60 225, 58 250Z"/><path class="leaf" d="M64 170 C 100 150, 108 120, 90 108 C 70 122, 62 145, 64 170Z"/></svg>
+          <div class="blob-ring" aria-hidden="true"></div>
+          <div class="blob"><img id="heroImg" alt="Bukiet róż ogrodowych"></div>
+          <div class="mini"><img id="heroImg2" alt=""></div>
+          <a class="float-chip chip-rating" id="chipRating" href="#opinie"></a>
+          <span class="float-chip chip-fresh">🌿 Świeże kwiaty codziennie</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUKIETY -->
+    <section class="section" id="bukiety">
+      <div class="container">
+        <p class="eyebrow">Gotowe propozycje</p>
+        <h2>Bukiety na <em>każdą</em> okazję</h2>
+        <div class="chips" id="occasions" role="tablist"></div>
+        <div class="bouquets" id="bouquets"></div>
+        <p class="note" id="bqNote"></p>
+      </div>
+    </section>
+
+    <!-- INSPIRACJA -->
+    <section class="section inspire" id="inspiracja">
+      <div class="container inspire-grid">
+        <div class="inspire-art" aria-hidden="true">
+          <div class="polaroid p1"><img id="insp1" alt=""><span>inspiracja</span></div>
+          <div class="arrow">→</div>
+          <div class="polaroid p2"><img id="insp2" alt=""><span>od <b id="floristName"></b></span></div>
+        </div>
+        <div>
+          <p class="eyebrow">Na zamówienie</p>
+          <h2>Masz zdjęcie <em>wymarzonego</em> bukietu?</h2>
+          <p class="lead">Wyślij nam inspirację z Pinteresta albo Instagrama. Ułożymy podobny bukiet, wianek albo dekorację, dopasowaną do Twojego budżetu.</p>
+          <a class="btn" id="inspBtn">Wyślij zdjęcie</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POGRZEB -->
+    <section class="section funeral" id="pogrzeb">
+      <div class="container">
+        <p class="eyebrow">Na pogrzeb</p>
+        <h2>Pomożemy wybrać w trudnej chwili</h2>
+        <p class="lead">Bez fachowych słów i pośpiechu. Oto trzy najczęstsze wybory, a resztę dobierzemy razem przez telefon.</p>
+        <div class="funeral-list" id="funeral"></div>
+        <a class="btn btn-ghost" id="funeralCall"></a>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią klienci</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- ZAMÓWIENIE -->
+    <section class="section order" id="zamow">
+      <div class="container narrow">
+        <p class="eyebrow">Zamówienie</p>
+        <h2>Zamów bukiet</h2>
+        <p class="lead">Wybierz bukiet albo sam budżet. Potwierdzimy zamówienie SMS-em.</p>
+
+        <form class="booking" id="booking" novalidate>
+          <label>Bukiet
+            <select id="fBouquet"></select>
+          </label>
+          <div class="field">
+            <span class="field-label">Budżet: <b id="budgetVal"></b></span>
+            <input type="range" id="fBudget" class="range">
+          </div>
+          <div class="field">
+            <span class="field-label">Odbiór</span>
+            <div class="toggle" role="radiogroup">
+              <button type="button" class="pill on" data-mode="odbior" role="radio" aria-checked="true">W kwiaciarni</button>
+              <button type="button" class="pill" data-mode="dostawa" role="radio" aria-checked="false">Dostawa</button>
+            </div>
+          </div>
+          <label id="addrWrap" hidden>Adres dostawy
+            <input type="text" id="fAddr" autocomplete="street-address" placeholder="Ulica, numer, Zamość">
+          </label>
+          <div class="field">
+            <span class="field-label">Na kiedy</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <label>Bilecik (opcjonalnie)
+            <textarea id="fCard" rows="2" maxlength="160" placeholder="Np. Wszystkiego najlepszego, Kasiu!"></textarea>
+          </label>
+          <div class="row">
+            <label>Imię
+              <input type="text" id="fName" autocomplete="given-name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij zamówienie</button>
+        </form>
+
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe 💐</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS z zamówieniem</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Zapraszamy</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <a class="btn btn-ghost" id="contactCall"></a>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#zamow">Zamów bukiet</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
