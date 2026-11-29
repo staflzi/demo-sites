@@ -53,11 +53,17 @@
       card.className = "owner-card";
       card.innerHTML = `
         <button class="owner-x" aria-label="Zamknij">✕</button>
-        <p class="eyebrow">Dla właściciela</p>
-        <h3>Co daje ta strona</h3>
-        <ul>${S.ownerPitch.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-        <a href="#rezerwacja" class="btn btn-small">Sprawdź rezerwację</a>`;
+        <button type="button" class="owner-head" aria-expanded="false">
+          <span class="eyebrow">Dla właściciela</span>
+          <span class="owner-title">Co daje ta strona <span class="chev">▾</span></span>
+        </button>
+        <div class="owner-body">
+          <ul>${S.ownerPitch.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          <a href="#rezerwacja" class="btn btn-small">Sprawdź rezerwację</a>
+        </div>`;
       document.body.appendChild(card);
+      const head = card.querySelector(".owner-head");
+      head.onclick = () => { const o = card.classList.toggle("open"); head.setAttribute("aria-expanded", o); };
       // pokaż dopiero, gdy właściciel przewinie za hero (najpierw ma zobaczyć stronę)
       const showCard = () => {
         if (window.scrollY > $("hero").offsetHeight * 0.9) {

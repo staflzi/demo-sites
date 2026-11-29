@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Brama Spotkań · Pizza neapolitańska Zamość</title>
+  <meta name="description" content="Brama Spotkań: pizza neapolitańska z pieca opalanego drewnem przy Parku Miejskim w Zamościu. Menu, godziny i rezerwacja stolika online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brama Spotkań · Pizza z pieca, Zamość">
+  <meta property="og:description" content="Menu, rezerwacja stolika na balkonie i w ogródku. 4,5 ★ w Google.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#f4ecdf">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" id="logo"></a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#rezerwacja">Rezerwacja</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#rezerwacja" class="btn btn-small">Zarezerwuj</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="embers" id="embers" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#rezerwacja" class="btn">Zarezerwuj stolik</a>
+            <a href="#menu" class="btn btn-ghost">Zobacz menu</a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="pizza-glow"></div>
+          <div class="pizza-wrap"><img class="pizza" id="heroPizza" alt=""></div>
+          <svg class="badge" viewBox="0 0 200 200">
+            <defs><path id="badgeCircle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" class="badge-bg"/>
+            <text class="badge-text"><textPath href="#badgeCircle" id="badgeText"></textPath></text>
+            <text x="100" y="114" text-anchor="middle" class="badge-center">🔥</text>
+          </svg>
+          <span class="hand-note" id="handNote"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- WYRÓŻNIKI -->
+    <section class="section" id="o-nas">
+      <div class="container">
+        <div class="highlights" id="highlights"></div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <p class="eyebrow">Karta</p>
+        <h2>Menu</h2>
+        <div class="tabs" id="menuTabs" role="tablist"></div>
+        <div class="services" id="menuItems"></div>
+        <p class="note" id="menuNote"></p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery" id="gallery" aria-label="Galeria"></section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią goście</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- REZERWACJA -->
+    <section class="section section-alt" id="rezerwacja">
+      <div class="container narrow">
+        <p class="eyebrow">Rezerwacja</p>
+        <h2>Zarezerwuj stolik</h2>
+        <p class="lead">Wybierz dzień, godzinę i miejsce. Potwierdzimy rezerwację SMS-em.</p>
+
+        <form class="booking" id="booking" novalidate>
+          <div class="row">
+            <label>Liczba osób
+              <select id="fGuests"></select>
+            </label>
+            <label>Miejsce
+              <select id="fPlace"></select>
+            </label>
+          </div>
+          <div class="field">
+            <span class="field-label">Dzień</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Godzina <span id="slotsInfo"></span></span>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Godzina"></div>
+          </div>
+          <div class="row">
+            <label>Imię
+              <input type="text" id="fName" autocomplete="given-name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij prośbę o rezerwację</button>
+        </form>
+
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe 🍕</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS z rezerwacją</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Jak do nas trafić</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <a class="btn btn-ghost" id="contactCall"></a>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galeria">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Zamknij">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Poprzednie">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Następne">›</button>
+    <span class="lb-count" id="lbCount"></span>
+  </div>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#rezerwacja">Rezerwacja</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 :root {
+  --on-accent: #17120b;
   --accent: #c8a165;
   --accent-dark: #a8834a;
   --bg: #0f0e0d;
@@ -44,7 +45,7 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
 /* ---------- przyciski ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--accent); color: #17120b;
+  background: var(--accent); color: var(--on-accent);
   font-weight: 600; font-size: 15px;
   padding: 14px 24px; border-radius: 999px; border: 0; cursor: pointer;
   transition: background .2s, transform .2s;
@@ -57,7 +58,7 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
 
 /* ---------- pasek demo ---------- */
 .demo-bar {
-  background: var(--accent); color: #17120b;
+  background: var(--accent); color: var(--on-accent);
   font-size: 13px; text-align: center; padding: 8px 16px; font-weight: 500;
 }
 
@@ -91,7 +92,7 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background:
-    radial-gradient(ellipse at 20% 100%, rgba(200,161,101,.18), transparent 60%),
+    radial-gradient(ellipse at 20% 100%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
     linear-gradient(180deg, rgba(15,14,13,.35) 0%, rgba(15,14,13,.65) 55%, var(--bg) 100%);
 }
 @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
@@ -176,19 +177,19 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
   width: 56px; height: 56px; border-radius: 50%; flex: none;
   display: grid; place-items: center;
   background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #17120b; font-family: var(--serif); font-size: 24px; font-weight: 700;
+  color: var(--on-accent); font-family: var(--serif); font-size: 24px; font-weight: 700;
 }
 .member h3 { font-size: 20px; margin: 0 0 2px; }
 .member p { margin: 0; color: var(--muted); font-size: 14px; }
 .member { transition: border-color .3s, transform .3s; }
-.member:hover { border-color: rgba(200,161,101,.5); transform: translateY(-3px); }
+.member:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-3px); }
 .member-info { flex: 1; }
 .member-book {
   font-size: 13px; font-weight: 600; color: var(--accent);
-  border: 1px solid rgba(200,161,101,.4); border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; padding: 7px 14px; white-space: nowrap;
   transition: background .2s, color .2s;
 }
-.member-book:hover { background: var(--accent); color: #17120b; }
+.member-book:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ---------- pojawianie się przy przewijaniu ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -197,7 +198,7 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
 /* ---------- karta dla właściciela (tylko demo) ---------- */
 .owner-card {
   position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 320px;
-  background: var(--surface); border: 1px solid rgba(200,161,101,.45); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius);
   padding: 22px 22px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
   transform: translateY(30px); opacity: 0; pointer-events: none;
   transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .5s;
@@ -242,13 +243,13 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   transition: border-color .2s, background .2s, color .2s, transform .15s;
 }
-.pill:hover { border-color: rgba(200,161,101,.5); }
+.pill:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .pill:active { transform: scale(.96); }
-.pill.on { background: var(--accent); border-color: var(--accent); color: #17120b; }
+.pill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .day { flex: none; min-width: 72px; padding: 10px 12px; display: grid; gap: 2px; text-align: center; }
 .day span { font-size: 12px; color: var(--muted); }
 .day strong { font-size: 16px; }
-.day.on span { color: #3b2f1c; }
+.day.on span { color: inherit; opacity: .75; }
 .slot { padding: 11px 0; font-size: 15px; font-weight: 500; }
 .form-error { color: #ff8a7a; font-size: 14px; margin: 0; min-height: 1em; }
 .booked {
@@ -291,7 +292,7 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
   }
   .mobile-bar a { padding: 18px; text-align: center; font-weight: 600; font-size: 15px; }
   .mb-call { background: var(--surface); }
-  .mb-book { background: var(--accent); color: #17120b; }
+  .mb-book { background: var(--accent); color: var(--on-accent); }
 }
 @media (min-width: 861px) { body { padding-bottom: 0; } }
 @media (max-width: 860px) {
@@ -307,3 +308,33 @@ h2 { font-size: clamp(30px, 5vw, 44px); }
   .booking .row { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 100%; }
 }
+
+/* karta właściciela: nagłówek-przycisk; na telefonie zwinięta do paska */
+.owner-head { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: default; }
+.owner-head .eyebrow { display: block; }
+.owner-title { display: block; font-family: var(--serif); font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.chev { display: none; color: var(--accent); font-size: 14px; transition: transform .25s; }
+@media (max-width: 860px) {
+  .owner-card { padding: 12px 44px 12px 16px; }
+  .owner-head { cursor: pointer; }
+  .owner-head .eyebrow { margin-bottom: 2px; }
+  .owner-title { font-size: 16px; margin: 0; }
+  .chev { display: inline-block; }
+  .owner-card .owner-body { display: none; padding-top: 12px; }
+  .owner-card.open .owner-body { display: block; }
+  .owner-card.open .chev { transform: rotate(180deg); }
+  .owner-card li:nth-child(n+4) { display: list-item; }
+}
+
+/* karta właściciela zwinięta na wszystkich ekranach (nie zasłania treści) */
+html, body { overflow-x: clip; }
+.owner-card { padding: 14px 44px 14px 18px; width: 300px; }
+.owner-head { cursor: pointer; }
+.owner-title { font-size: 18px; margin: 0; }
+.chev { display: inline-block; }
+.owner-card .owner-body { display: none; padding-top: 12px; }
+.owner-card.open .owner-body { display: block; }
+.owner-card.open .chev { transform: rotate(180deg); }
+.owner-card li:nth-child(n+4) { display: list-item; }
+@media (max-width: 860px) { .owner-card { width: auto; } }
+.field-label { display: block; }
