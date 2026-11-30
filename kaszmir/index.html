@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kaszmir · Kosmetologia holistyczna Zamość</title>
+  <meta name="description" content="Kaszmir Kosmetologia Holistyczna, Lipska 61A w Zamościu: konsultacja holistyczna i Beauty Plan, terapie skóry trudnej, masaż Kobido, rzęsy, brwi, paznokcie. Cennik i zapis online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kaszmir · Twój Beauty Plan">
+  <meta property="og:description" content="Odpowiedz na 3 pytania i zobacz swój plan pielęgnacji. 4,9 ★ w Google.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#f1d3ca">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Allura&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span>Kaszmir</span><small>kosmetologia holistyczna</small></a>
+    <nav class="nav-links">
+      <a href="#plan">Beauty Plan</a>
+      <a href="#zabiegi">Zabiegi</a>
+      <a href="#zespol">Zespół</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#zapis" class="btn btn-small">Umów wizytę</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="script">holistycznie</p>
+          <h1>Pielęgnacja, która zaczyna się od <em>rozmowy</em></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#plan" class="btn">Ułóż swój Beauty Plan</a>
+            <a class="btn btn-ghost" id="heroCall"></a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+        <div class="hero-visual">
+          <div class="arch"><img id="heroImg" alt=""></div>
+          <div class="float-card" aria-hidden="true">
+            <span class="fc-label">Beauty Plan</span>
+            <span class="fc-line"><i></i>Konsultacja</span>
+            <span class="fc-line"><i></i>Terapia skóry</span>
+            <span class="fc-line"><i></i>Kobido</span>
+          </div>
+          <svg class="thread" viewBox="0 0 400 400" aria-hidden="true"><path d="M20 320 C 120 220, 60 120, 180 90 S 360 140, 380 30" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAUTY PLAN -->
+    <section class="section plan-sec" id="plan">
+      <div class="container">
+        <p class="eyebrow">3 pytania · 30 sekund</p>
+        <h2>Twój <em>Beauty Plan</em></h2>
+        <p class="lead">Odpowiedz na kilka pytań, a podpowiemy, od czego zacząć. Ostateczny plan ułożymy razem na konsultacji.</p>
+
+        <div class="quiz" id="quiz">
+          <div class="progress" id="progress"></div>
+          <div class="q-card" id="qCard"></div>
+          <div class="q-nav">
+            <button type="button" class="link-btn" id="qBack">← Wstecz</button>
+            <button type="button" class="btn" id="qNext" disabled>Dalej</button>
+          </div>
+        </div>
+
+        <div class="result" id="result" hidden>
+          <div class="plan-card" id="planCard"></div>
+          <div class="result-side">
+            <p class="result-note">To propozycja na start. Na konsultacji kosmetolożka obejrzy skórę i dopasuje serię zabiegów do Ciebie.</p>
+            <a href="#zapis" class="btn btn-full" id="bookPlan">Umów konsultację z tym planem</a>
+            <button type="button" class="link-btn" id="qRestart">↺ Zacznij od nowa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZABIEGI -->
+    <section class="section" id="zabiegi">
+      <div class="container">
+        <p class="eyebrow">Zabiegi i cennik</p>
+        <h2>Skóra, rzęsy, brwi, <em>paznokcie</em></h2>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="menu" id="menu"></div>
+        <p class="note" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="strip" id="gallery" aria-label="Galeria"></section>
+
+    <!-- ZESPÓŁ -->
+    <section class="section team-sec" id="zespol">
+      <div class="container">
+        <p class="eyebrow">Zespół</p>
+        <h2>Ręce, którym <em>ufasz</em></h2>
+        <div class="team" id="team"></div>
+        <p class="note">Imiona z opinii w Google. Zdjęcia i pełny skład zespołu salon doda w wersji docelowej.</p>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią <em>klientki</em></h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- ZAPIS -->
+    <section class="section book-sec" id="zapis">
+      <div class="container narrow">
+        <p class="eyebrow">Zapis online</p>
+        <h2>Umów <em>wizytę</em></h2>
+        <p class="lead">Wybierz zabieg i godzinę. Potwierdzimy termin SMS-em.</p>
+        <form class="booking" id="booking" novalidate>
+          <div class="plan-chip" id="planChip" hidden></div>
+          <label>Zabieg <select id="fService"></select></label>
+          <div class="field">
+            <span class="field-label">Dzień</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Godzina <span id="slotsInfo"></span></span>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Godzina"></div>
+          </div>
+          <div class="row">
+            <label>Imię <input id="fName" autocomplete="given-name" required></label>
+            <label>Telefon <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij prośbę o termin</button>
+        </form>
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe ✨</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS z prośbą</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact-sec" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Zapraszamy na <em>Lipską</em></h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <div class="socials" id="socials"></div>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#plan">Beauty Plan</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
