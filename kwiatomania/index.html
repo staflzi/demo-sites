@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kwiatomania · Kwiaciarnia Zamość, Galeria Twierdza</title>
+  <meta name="description" content="Kwiaciarnia Kwiatomania w Galerii Twierdza Zamość: bukiety, flower boxy, kosze i bukiety z prezentem. Zaprojektuj bukiet online, dostawa w Zamościu i okolicach.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kwiatomania · Zaprojektuj swój bukiet">
+  <meta property="og:description" content="Wybierz okazję, budżet i kolory. Dostawa w Zamościu i okolicach. 4,9 ★ w Google.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#d6247a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Great+Vibes&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-k">K</span><span>wiatomania</span></a>
+    <nav class="nav-links">
+      <a href="#bukiet">Zaprojektuj bukiet</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#bukiet" class="btn btn-small">Zamów kwiaty</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="petals" id="petals" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="script">Kwiatomania</p>
+          <h1>Kwiaty, które opowiadają <span class="hl">Twoją</span> historię</h1>
+          <p class="hero-text" id="motto"></p>
+          <div class="hero-actions">
+            <a href="#bukiet" class="btn">Zaprojektuj bukiet</a>
+            <a class="btn btn-ghost" id="heroCall"></a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="blob"><img id="heroImg" alt=""></div>
+          <div class="sticker s1">🛵 Dostawa<br><b>Zamość i okolice</b></div>
+          <div class="sticker s2">💐 Żadne dwa<br><b>nie są takie same</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KREATOR BUKIETU -->
+    <section class="section builder-sec" id="bukiet">
+      <div class="container">
+        <p class="eyebrow">Zamówienie online</p>
+        <h2>Zaprojektuj swój bukiet</h2>
+        <p class="lead">Wybierz okazję, budżet i kolory. Florystka ułoży bukiet po swojemu, a my potwierdzimy zamówienie.</p>
+
+        <div class="builder">
+          <div class="stage">
+            <svg id="bouquet" viewBox="0 0 320 380" role="img" aria-label="Podgląd bukietu"></svg>
+            <div class="stage-info"><span id="stageStyle"></span><b id="stagePrice"></b></div>
+            <p class="stage-note">W wersji docelowej zamiast rysunku pokażemy zdjęcie Waszego prawdziwego bukietu w wybranej formie i budżecie.</p>
+          </div>
+
+          <form class="controls" id="orderForm" novalidate>
+            <fieldset>
+              <legend>1. Okazja</legend>
+              <div class="chips" id="occasions"></div>
+            </fieldset>
+            <fieldset>
+              <legend>2. Forma</legend>
+              <div class="cards" id="styles"></div>
+            </fieldset>
+            <fieldset>
+              <legend>3. Kolory</legend>
+              <div class="swatches" id="palettes"></div>
+            </fieldset>
+            <fieldset>
+              <legend>4. Budżet: <b id="budgetVal"></b></legend>
+              <input type="range" id="budget">
+              <div class="range-scale"><span id="bMin"></span><span id="bMax"></span></div>
+            </fieldset>
+            <fieldset>
+              <legend>5. Dostawa</legend>
+              <div class="mode">
+                <button type="button" class="mode-btn on" data-mode="delivery">Dostawa 🛵</button>
+                <button type="button" class="mode-btn" data-mode="pickup">Odbiór w Galerii</button>
+              </div>
+              <div class="row">
+                <label>Data <input type="date" id="oDate" required></label>
+                <label id="addrLabel">Adres odbiorcy <input id="oAddr" placeholder="ulica, miejscowość"></label>
+              </div>
+              <label>Bilecik do kwiatów <textarea id="oCard" rows="2" maxlength="160" placeholder="np. Wszystkiego najlepszego, Mamo!"></textarea></label>
+              <div class="row">
+                <label>Twoje imię <input id="oName" autocomplete="given-name" required></label>
+                <label>Telefon <input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+              </div>
+            </fieldset>
+            <p class="form-error" id="orderError" role="alert"></p>
+            <button type="submit" class="btn btn-full">Wyślij zamówienie</button>
+          </form>
+
+          <div class="done" id="orderDone" hidden>
+            <h3>Prawie gotowe 💐</h3>
+            <p id="doneSummary"></p>
+            <div class="hero-actions">
+              <a class="btn" id="smsBtn">Wyślij SMS-em</a>
+              <a class="btn btn-ghost" id="mailBtn">Wyślij e-mailem</a>
+            </div>
+            <p class="note">Zamawiasz z zagranicy? Wybierz e-mail, odpiszemy z potwierdzeniem i sposobem płatności.</p>
+            <p class="note" id="doneNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Z DALEKA -->
+    <section class="far">
+      <div class="container far-inner">
+        <div class="far-title">
+          <p class="script light">Jesteś daleko?</p>
+          <h2>Kwiaty dla bliskich w Zamościu</h2>
+        </div>
+        <ol class="steps">
+          <li><b>Zaprojektuj</b> bukiet na tej stronie, z bilecikiem.</li>
+          <li><b>Potwierdzimy</b> zamówienie i szczegóły dostawy.</li>
+          <li><b>Dostarczymy</b> kwiaty w Zamościu i okolicach.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <p class="eyebrow">Nasze kompozycje</p>
+        <h2>Każdy bukiet to inna historia</h2>
+        <div class="gallery" id="gallery"></div>
+        <p class="note">Zdjęcia przykładowe. W wersji docelowej będą tu Wasze bukiety z Facebooka i Instagrama.</p>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section reviews-sec" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co piszą klienci</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Znajdziesz nas w Galerii Twierdza</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <div class="socials" id="socials"></div>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Zdjęcie">
+    <button class="lb-close" id="lbClose" aria-label="Zamknij">✕</button>
+    <img id="lbImg" alt="">
+  </div>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#bukiet">Zamów bukiet</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
