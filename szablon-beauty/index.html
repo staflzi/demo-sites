@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google. Na stronie docelowej USUNĄĆ tę linię. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twoje Studio · Paznokcie, brwi i rzęsy</title>
+  <meta name="description" content="Manicure hybrydowy, żel, brwi i rzęsy. Cennik, bon podarunkowy i zapis online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twoje Studio · Bon podarunkowy na święta">
+  <meta property="og:description" content="Cennik, zapis online i bon podarunkowy w jednym miejscu.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#f1d3ca">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Allura&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span id="logoName"></span><small id="logoTag"></small></a>
+    <nav class="nav-links">
+      <a href="#cennik">Cennik</a>
+      <a href="#bon">Bon podarunkowy</a>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#zapis" class="btn btn-small" data-book>Zapisz się</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="script" id="heroScript"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#zapis" class="btn" data-book>Zapisz się</a>
+            <a href="#bon" class="btn btn-ghost">Kup bon podarunkowy</a>
+          </div>
+          <a class="rating" id="rating" href="#opinie" hidden></a>
+        </div>
+        <div class="hero-visual">
+          <div class="arch"><img id="heroImg" alt="" fetchpriority="high"></div>
+          <a class="float-card" href="#bon" aria-label="Bon podarunkowy">
+            <span class="fc-label">Bon podarunkowy</span>
+            <span class="fc-value" id="fcValue"></span>
+            <span class="fc-small">idealny prezent</span>
+          </a>
+          <svg class="thread" viewBox="0 0 400 400" aria-hidden="true"><path d="M20 320 C 120 220, 60 120, 180 90 S 360 140, 380 30" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK -->
+    <section class="section" id="cennik">
+      <div class="container">
+        <p class="eyebrow">Zabiegi i cennik</p>
+        <h2>Ile to <em>kosztuje</em></h2>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="menu" id="menu"></div>
+        <p class="note" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- BON PODARUNKOWY -->
+    <section class="section bon-sec" id="bon">
+      <div class="container">
+        <p class="eyebrow" id="bonBadge"></p>
+        <h2>Bon <em>podarunkowy</em></h2>
+        <p class="lead">Wybierz kwotę albo zabieg, wpisz imię osoby obdarowanej i zobacz, jak będzie wyglądał bon.</p>
+
+        <div class="bon-grid">
+          <form class="bon-form" id="bonForm" novalidate>
+            <div class="seg" role="tablist" aria-label="Rodzaj bonu">
+              <button type="button" class="seg-btn on" data-mode="amount" role="tab" aria-selected="true">Kwota</button>
+              <button type="button" class="seg-btn" data-mode="service" role="tab" aria-selected="false">Zabieg</button>
+            </div>
+            <div class="field" id="amountField">
+              <span class="field-label">Wartość bonu</span>
+              <div class="chips" id="amounts" role="radiogroup" aria-label="Wartość bonu"></div>
+            </div>
+            <label id="serviceField" hidden>Zabieg <select id="bService"></select></label>
+            <div class="row">
+              <label>Dla kogo <input id="bTo" maxlength="30" placeholder="np. Mama" autocomplete="off"></label>
+              <label>Od kogo <input id="bFrom" maxlength="30" placeholder="np. Kasia" autocomplete="off"></label>
+            </div>
+            <label>Życzenia (opcjonalnie) <input id="bWish" maxlength="60" placeholder="np. Wesołych Świąt!" autocomplete="off"></label>
+            <div class="row">
+              <label>Twoje imię <input id="bName" autocomplete="given-name" required></label>
+              <label>Telefon <input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+            </div>
+            <input class="hp" id="bHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" id="bError" role="alert"></p>
+            <button type="submit" class="btn btn-full">Zamów bon</button>
+            <p class="note" id="bonHow"></p>
+          </form>
+
+          <div class="bon-preview">
+            <div class="gift" id="gift" aria-live="polite">
+              <div class="gift-top"><span class="gift-brand" id="gBrand"></span><span class="gift-no">nr ••••</span></div>
+              <p class="gift-script">Bon podarunkowy</p>
+              <p class="gift-value" id="gValue"></p>
+              <p class="gift-sub" id="gSub"></p>
+              <div class="gift-people">
+                <span>dla: <b id="gTo">…</b></span>
+                <span>od: <b id="gFrom">…</b></span>
+              </div>
+              <p class="gift-wish" id="gWish"></p>
+              <p class="gift-valid" id="gValid"></p>
+            </div>
+            <div class="done" id="bonDone" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="strip" id="gallery" aria-label="Galeria prac"></section>
+
+    <!-- O MNIE -->
+    <section class="section about-sec" id="o-mnie">
+      <div class="container about">
+        <div class="about-img"><img id="aboutImg" alt="" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">O mnie</p>
+          <h2 id="aboutName"></h2>
+          <p class="about-role" id="aboutRole"></p>
+          <p class="about-text" id="aboutText"></p>
+          <ul class="certs" id="certs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow">Opinie</p>
+        <h2>Co mówią <em>klientki</em></h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- ZAPIS -->
+    <section class="section book-sec" id="zapis">
+      <div class="container narrow">
+        <p class="eyebrow">Zapis online</p>
+        <h2>Umów <em>wizytę</em></h2>
+        <div id="booksyBox" hidden>
+          <p class="lead">Wolne terminy i zapis są w Booksy. Wybierz zabieg i godzinę w kilka sekund.</p>
+          <a class="btn" id="booksyBtn" target="_blank" rel="noopener">Zapisz się w Booksy</a>
+        </div>
+        <div id="formBox">
+          <p class="lead">Wybierz zabieg i godzinę. Potwierdzimy termin SMS-em.</p>
+          <form class="booking" id="booking" novalidate>
+            <label>Zabieg <select id="fService"></select></label>
+            <div class="field">
+              <span class="field-label">Dzień</span>
+              <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Godzina <span id="slotsInfo"></span></span>
+              <div class="slots" id="slots" role="radiogroup" aria-label="Godzina"></div>
+            </div>
+            <div class="row">
+              <label>Imię <input id="fName" autocomplete="given-name" required></label>
+              <label>Telefon <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+            </div>
+            <input class="hp" id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" id="formError" role="alert"></p>
+            <button type="submit" class="btn btn-full">Wyślij prośbę o termin</button>
+          </form>
+          <div class="done" id="booked" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact-sec" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Zapraszam do <em>studia</em></h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <div class="socials" id="socials"></div>
+        </div>
+        <div class="map-box" id="mapBox">
+          <button type="button" class="map-ph" id="mapBtn">
+            <span class="map-pin" aria-hidden="true">⌖</span>
+            <span>Pokaż mapę dojazdu</span>
+            <small>Mapa Google załaduje się po kliknięciu</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall" data-contact>Zadzwoń</a>
+    <a class="mb-book" href="#zapis" data-book>Zapisz się</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google. Na stronie docelowej USUNĄĆ tę linię. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twoja Firma · Sprzątanie mieszkań i biur</title>
+  <meta name="description" content="Sprzątanie mieszkań, biur i po remoncie. Policz cenę w kalkulatorze i zamów termin online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twoja Firma · Policz cenę sprzątania w 30 sekund">
+  <meta property="og:description" content="Cena znana przed wizytą. Własne środki i sprzęt.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#0d8c7c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true">✦</span><span><b id="logoName"></b><small id="logoTag"></small></span></a>
+    <nav class="nav-links">
+      <a href="#wycena">Cena</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#faq">Pytania</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#wycena" class="btn btn-small">Policz cenę</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#wycena" class="btn">Policz cenę w 30 sekund</a>
+            <a class="btn btn-ghost" id="heroCall" data-contact>Zadzwoń</a>
+          </div>
+          <ul class="promises" id="promises"></ul>
+          <a class="rating" id="rating" href="#opinie" hidden></a>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img"><img id="heroImg" alt="" fetchpriority="high"></div>
+          <a class="price-badge" href="#wycena">
+            <small>Mieszkanie 50 m²</small>
+            <b id="badgePrice"></b>
+            <span>sprawdź swoją cenę →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KALKULATOR -->
+    <section class="section calc-sec" id="wycena">
+      <div class="container">
+        <p class="eyebrow">Kalkulator</p>
+        <h2>Ile kosztuje <em>sprzątanie?</em></h2>
+        <p class="lead">Zaznacz, czego potrzebujesz. Cena zmienia się od razu.</p>
+
+        <div class="calc">
+          <div class="calc-main">
+            <div class="calc-block">
+              <h3><span class="num">1</span>Rodzaj sprzątania</h3>
+              <div class="types" id="types" role="radiogroup" aria-label="Rodzaj sprzątania"></div>
+            </div>
+            <div class="calc-block">
+              <h3><span class="num">2</span>Powierzchnia <output class="area-out" id="areaOut" for="area"></output></h3>
+              <input type="range" id="area" class="range" aria-label="Powierzchnia">
+              <div class="range-scale"><span id="areaMin"></span><span id="areaMax"></span></div>
+            </div>
+            <div class="calc-block">
+              <h3><span class="num">3</span>Dodatki</h3>
+              <div class="extras" id="extras"></div>
+            </div>
+            <div class="calc-block">
+              <h3><span class="num">4</span>Jak często?</h3>
+              <div class="freq" id="freq" role="radiogroup" aria-label="Częstotliwość"></div>
+            </div>
+          </div>
+
+          <aside class="summary" id="summary">
+            <p class="sum-label">Twoja cena</p>
+            <p class="sum-price"><span id="sumPrice">0</span> zł</p>
+            <p class="sum-old" id="sumOld"></p>
+            <p class="sum-time" id="sumTime"></p>
+            <ul class="sum-list" id="sumList"></ul>
+            <p class="sum-note" id="calcNote"></p>
+
+            <form class="order" id="order" novalidate>
+              <div class="field">
+                <span class="field-label">Kiedy?</span>
+                <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+              </div>
+              <div class="seg" id="partOfDay" role="radiogroup" aria-label="Pora dnia">
+                <button type="button" class="seg-btn on" data-p="rano (8–12)">Rano</button>
+                <button type="button" class="seg-btn" data-p="po południu (12–17)">Po południu</button>
+              </div>
+              <label>Ulica lub osiedle <input id="oAddr" autocomplete="street-address" placeholder="np. Partyzantów"></label>
+              <div class="row">
+                <label>Imię <input id="oName" autocomplete="given-name" required></label>
+                <label>Telefon <input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+              </div>
+              <input class="hp" id="oHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="form-error" id="oError" role="alert"></p>
+              <button type="submit" class="btn btn-full">Zamów sprzątanie</button>
+            </form>
+            <div class="done" id="orderDone" hidden></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section class="section" id="uslugi">
+      <div class="container">
+        <p class="eyebrow">Usługi</p>
+        <h2>Co <em>sprzątamy</em></h2>
+        <div class="services" id="services"></div>
+        <p class="note" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery" id="gallery" aria-label="Zdjęcia z pracy"></section>
+
+    <!-- JAK TO DZIAŁA -->
+    <section class="section section-alt" id="jak">
+      <div class="container">
+        <p class="eyebrow">Jak to działa</p>
+        <h2>Trzy kroki <em>do czystego domu</em></h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow">Opinie</p>
+        <h2>Co mówią <em>klienci</em></h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container narrow">
+        <p class="eyebrow">Pytania</p>
+        <h2>Zanim <em>zamówisz</em></h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact-sec" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Zadzwoń albo <em>napisz</em></h2>
+          <div class="hero-actions" id="contactBtns"></div>
+          <table class="hours" id="hours"></table>
+        </div>
+        <div class="area-box">
+          <h3>Gdzie dojeżdżamy</h3>
+          <ul class="area" id="areaList"></ul>
+          <p class="note">Inna miejscowość? Zadzwoń, zwykle da się ustalić.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall" data-contact>Zadzwoń</a>
+    <a class="mb-book" id="mbBook" href="#wycena">Policz cenę</a>
+  </div>
+
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
