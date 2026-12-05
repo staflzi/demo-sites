@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twój Warsztat · przykładowa strona mechanika</title>
+  <meta name="description" content="Przykładowa strona warsztatu: diagnostyka, kosztorys przed naprawą, cennik i zgłoszenie usterki online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twój Warsztat · przykładowa strona mechanika">
+  <meta property="og:description" content="Kosztorys przed naprawą, telefon przed każdą dopłatą.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#1b1e22">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-mark">TW</span> WARSZTAT</a>
+    <nav class="nav-links">
+      <a href="#jak">Jak pracujemy</a>
+      <a href="#uslugi">Usługi i ceny</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#usterka" class="btn btn-small">Opisz usterkę</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO (ciemny) -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#usterka" class="btn">Opisz usterkę</a>
+            <a class="btn btn-ghost" id="heroCall"></a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+        <div class="hero-visual">
+          <div class="frame">
+            <img id="heroImg" alt="Mechanik przy pracy">
+            <span class="scan" aria-hidden="true"></span>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          </div>
+          <div class="gauge" aria-hidden="true">
+            <svg viewBox="0 0 200 120">
+              <path class="g-track" d="M20 110 A80 80 0 0 1 180 110"/>
+              <path class="g-fill" d="M20 110 A80 80 0 0 1 180 110"/>
+              <g class="g-ticks"></g>
+              <line class="g-needle" x1="100" y1="110" x2="100" y2="42"/>
+              <circle cx="100" cy="110" r="7" class="g-hub"/>
+            </svg>
+            <div class="g-label"><span>Diagnostyka</span><b id="gaugeVal">0%</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pasek ostrzegawczy z obietnicami -->
+    <div class="hazard" aria-hidden="true"><div class="hazard-track" id="promises"></div></div>
+
+    <!-- JAK PRACUJEMY -->
+    <section class="section" id="jak">
+      <div class="container">
+        <p class="eyebrow">Jak pracujemy</p>
+        <h2>Cztery kroki. <span class="hl">Zero zgadywania.</span></h2>
+        <div class="steps" id="steps">
+          <div class="steps-line"><span id="stepsFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section class="section section-alt" id="uslugi">
+      <div class="container">
+        <p class="eyebrow">Usługi i ceny</p>
+        <h2>Ile to kosztuje?</h2>
+        <p class="lead">Ceny robocizny orientacyjnie. Dokładny koszt podajemy w kosztorysie, zanim zaczniemy pracę.</p>
+        <div class="services" id="services"></div>
+        <p class="note" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery" id="gallery" aria-label="Warsztat"></section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią kierowcy</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- OPISZ USTERKĘ (ciemny) -->
+    <section class="section dark" id="usterka">
+      <div class="container narrow">
+        <p class="eyebrow">Zgłoszenie</p>
+        <h2>Opisz usterkę</h2>
+        <p class="lead">Napisz, co się dzieje z autem. Oddzwonimy, ustalimy termin i wstępny koszt.</p>
+
+        <form class="booking" id="booking" novalidate>
+          <div class="row">
+            <label>Marka i model
+              <input type="text" id="fCar" placeholder="np. Renault Megane" autocomplete="off">
+            </label>
+            <label>Rocznik
+              <select id="fYear"></select>
+            </label>
+          </div>
+          <div class="field">
+            <span class="field-label">Co się dzieje? <small>(można wybrać kilka)</small></span>
+            <div class="probs" id="probs"></div>
+          </div>
+          <label>Opis (opcjonalnie)
+            <textarea id="fDesc" rows="3" placeholder="np. pisk przy hamowaniu, kontrolka silnika od wczoraj"></textarea>
+          </label>
+          <div class="field">
+            <span class="field-label">Kiedy możesz przyjechać?</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <div class="row">
+            <label>Imię
+              <input type="text" id="fName" autocomplete="given-name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij zgłoszenie</button>
+        </form>
+
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe 🔧</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS ze zgłoszeniem</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Dojazd</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <a class="btn btn-dark" id="contactCall"></a>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#usterka">Opisz usterkę</a>
+  </div>
+
+  <script src="../wspolne/demo-guard.js"></script>
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

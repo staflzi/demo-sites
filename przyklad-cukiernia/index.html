@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twoja Cukiernia · przykładowa strona cukierni i kawiarni</title>
+  <meta name="description" content="Przykładowa strona cukierni: menu, konfigurator tortu i zapisy na warsztaty piernikowe online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twoja Cukiernia · przykładowa strona cukierni">
+  <meta property="og:description" content="Zamów tort online, zapisz grupę na warsztaty piernikowe.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <!-- falbanka parasola -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-badge">TC</span> <span class="logo-script">Twoja Cukiernia</span></a>
+    <nav class="nav-links">
+      <a href="#tort">Tort na zamówienie</a>
+      <a href="#warsztaty">Warsztaty</a>
+      <a href="#menu">Menu</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#tort" class="btn btn-small">Zamów tort</a>
+  </header>
+  <div class="valance" aria-hidden="true"></div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="lattice" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#tort" class="btn">Zaprojektuj tort</a>
+            <a href="#menu" class="btn btn-ghost">Zobacz ciasta</a>
+          </div>
+          <p class="owners" id="owners"></p>
+        </div>
+        <div class="hero-visual">
+          <div class="plate"><img id="heroImg" alt="Kawałek tortu z malinami"></div>
+          <svg class="geranium g1" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <svg class="geranium g2" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <span class="sticker">domowe<br>i świeże</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOKALIZACJE -->
+    <section class="places" id="places"></section>
+
+    <!-- KONFIGURATOR TORTU -->
+    <section class="section" id="tort">
+      <div class="container">
+        <p class="eyebrow">Tort na zamówienie</p>
+        <h2>Zaprojektuj <em>swój tort</em></h2>
+        <p class="lead">Wesele, komunia, urodziny. Wybierz okazję, liczbę porcji i smak, a resztę dopracujemy razem.</p>
+        <div class="builder">
+          <div class="cake-stage" aria-hidden="true">
+            <div class="topper" id="topper"></div>
+            <div class="cake" id="cake"></div>
+            <div class="stand"></div>
+            <div class="cake-info" id="cakeInfo"></div>
+          </div>
+          <form class="booking" id="cakeForm" novalidate>
+            <div class="field"><span class="field-label">Okazja</span><div class="chips" id="occ"></div></div>
+            <div class="field"><span class="field-label">Liczba porcji: <b id="portionsVal"></b></span><input type="range" id="portions" class="range"></div>
+            <div class="field"><span class="field-label">Smak</span><div class="chips" id="flav"></div></div>
+            <label class="check"><input type="checkbox" id="gf"> Bez glutenu</label>
+            <label>Opis i motyw (opcjonalnie)
+              <textarea id="cakeDesc" rows="2" placeholder="np. motyw zwierzątek, krem w kolorze pudrowego różu, napis „Zuzia 5”"></textarea>
+            </label>
+            <div class="field"><span class="field-label">Odbiór</span><div class="chips" id="pickup"></div></div>
+            <div class="field"><span class="field-label">Na kiedy <small id="aheadNote"></small></span><div class="days" id="cakeDays"></div></div>
+            <div class="row">
+              <label>Imię<input type="text" id="cName" autocomplete="given-name"></label>
+              <label>Telefon<input type="tel" id="cPhone" autocomplete="tel" inputmode="tel"></label>
+            </div>
+            <p class="form-error" id="cakeErr" role="alert"></p>
+            <button type="submit" class="btn btn-full">Wyślij zamówienie</button>
+          </form>
+          <div class="booked" id="cakeDone" hidden>
+            <h3>Prawie gotowe 🎂</h3>
+            <p id="cakeSummary"></p>
+            <div class="hero-actions"><a class="btn" id="cakeSms">Wyślij SMS z zamówieniem</a></div>
+            <p class="note">Masz zdjęcie inspiracji? Dołącz je do tej wiadomości jako MMS, wtedy dokładnie wiemy, o jaki efekt chodzi.</p>
+            <p class="note" id="cakeNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WARSZTATY -->
+    <section class="section workshops" id="warsztaty">
+      <div class="gingers" aria-hidden="true" id="gingers"></div>
+      <div class="container ws-grid">
+        <div>
+          <p class="eyebrow">Dla przedszkoli i szkół</p>
+          <h2 id="wsTitle"></h2>
+          <p class="lead" id="wsText"></p>
+        </div>
+        <form class="booking ws-form" id="wsForm" novalidate>
+          <div class="field"><span class="field-label">Grupa</span><div class="chips" id="wsGroup"></div></div>
+          <div class="field"><span class="field-label">Liczba dzieci: <b id="kidsVal"></b></span><input type="range" id="kids" class="range"></div>
+          <label>Nazwa placówki<input type="text" id="wsPlace" placeholder="np. Przedszkole nr 5, grupa Biedronki"></label>
+          <div class="field"><span class="field-label">Preferowany dzień</span><div class="days" id="wsDays"></div></div>
+          <div class="row">
+            <label>Osoba kontaktowa<input type="text" id="wsName"></label>
+            <label>Telefon<input type="tel" id="wsPhone" inputmode="tel"></label>
+          </div>
+          <p class="form-error" id="wsErr" role="alert"></p>
+          <button type="submit" class="btn btn-full">Zapisz grupę</button>
+        </form>
+        <div class="booked" id="wsDone" hidden>
+          <h3>Dziękujemy! 🍪</h3>
+          <p id="wsSummary"></p>
+          <div class="hero-actions"><a class="btn" id="wsSms">Wyślij SMS ze zgłoszeniem</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section" id="menu">
+      <div class="container">
+        <p class="eyebrow">Z naszej witryny</p>
+        <h2>Ciasta i <em>nie tylko</em></h2>
+        <div class="tabs" id="menuTabs" role="tablist"></div>
+        <div class="menu-grid" id="menuItems"></div>
+        <p class="note" id="menuNote"></p>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-label="Galeria"></section>
+
+    <!-- OPINIE -->
+    <section class="section" id="opinie">
+      <div class="container">
+        <p class="eyebrow">Opinie</p>
+        <h2>Mówią o nas</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section section-alt" id="kontakt">
+      <div class="container">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Dwa adresy, jeden smak</h2>
+        <div class="contact-grid" id="contact"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#tort">Zamów tort</a>
+  </div>
+
+  <script src="../wspolne/demo-guard.js"></script>
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twój Burger · Grill &amp; Burger Bar · przykładowa strona</title>
+  <meta name="description" content="Przykładowa strona burgerowni: menu z cenami, promocje, koszyk z dowozem i zamówienie online.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twój Burger · przykładowa strona burgerowni">
+  <meta property="og:description" content="Menu z cenami, promocje i zamówienie z dowozem.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#0c1a15">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Twój Burger">
+      <span class="logo-sun"><span>Twój</span><span>Burger</span></span>
+      <span class="logo-txt">Bar</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#promocje">Promocje</a>
+      <a href="#zamow">Zamów</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#zamow" class="cart-btn" id="navCart">Koszyk <b id="navCount">0</b></a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <svg class="leaf leaf-l" viewBox="0 0 200 260" aria-hidden="true"><use href="#monstera"/></svg>
+      <svg class="leaf leaf-r" viewBox="0 0 200 260" aria-hidden="true"><use href="#monstera"/></svg>
+      <svg class="leaf leaf-b" viewBox="0 0 200 260" aria-hidden="true"><use href="#monstera"/></svg>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="neon" aria-label="Grill and Burger Bar"><span>Grill</span> &amp; <span class="flick">Burger</span> Bar</p>
+          <h1>100% wołowina<br><em>mielona codziennie</em></h1>
+          <p class="hero-text">Do tego maślana bułka z lokalnej piekarni, frytki, krewetki, nachosy i drinki. Na miejscu, na wynos i z dowozem po Zamościu.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn">Zobacz menu</a>
+            <a class="btn btn-ghost" id="heroCall"></a>
+          </div>
+          <a class="rating" id="rating" href="#kontakt"></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="sun"><div class="rays"></div></div>
+          <div class="burger-photo" id="burgerPhoto"></div>
+          <p class="quote">„Mięso mielimy rano.<br>Burgery smażymy dla Ciebie.”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOCJE -->
+    <section class="section promos" id="promocje">
+      <div class="container">
+        <p class="eyebrow">Co tydzień</p>
+        <h2>Promocje na hasło <span class="pass">„PROMOCJA”</span></h2>
+        <div class="promo-grid">
+          <article class="promo" data-day="3">
+            <span class="today-badge">Dziś!</span>
+            <p class="promo-day">Środa</p>
+            <p class="promo-big">−15%</p>
+            <p class="promo-txt">na wszystkie zestawy: burger + frytki + sos. Cały dzień, na miejscu i w dowozie.</p>
+          </article>
+          <article class="promo" data-day="4">
+            <span class="today-badge">Dziś!</span>
+            <p class="promo-day">Czwartek</p>
+            <p class="promo-big">3+1</p>
+            <p class="promo-txt">Zamawiasz cztery burgery, najtańszy dostajesz gratis.</p>
+          </article>
+          <article class="promo info">
+            <p class="promo-day">Dowóz</p>
+            <p class="promo-big">1 km<small>gratis</small></p>
+            <p class="promo-txt">Każdy kolejny km +2 zł. Minimalne zamówienie 50 zł. Opakowanie na wynos +2 zł.</p>
+          </article>
+        </div>
+        <p class="note">Koszyk na tej stronie sam liczy promocje, dowóz i opakowania.</p>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section menu-sec" id="menu">
+      <div class="container">
+        <p class="eyebrow">Menu</p>
+        <h2>Co dziś jemy?</h2>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+        <p class="note" id="swapNote"></p>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery" id="gallery" aria-label="Galeria"></section>
+
+    <!-- ZAMÓWIENIE -->
+    <section class="section order" id="zamow">
+      <div class="container order-wrap">
+        <div class="order-head">
+          <p class="eyebrow">Zamówienie</p>
+          <h2>Twój koszyk</h2>
+          <p class="lead">Dodaj burgery z menu, wybierz odbiór albo dowóz. Zamówienie wyślesz SMS-em do baru.</p>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket-items" id="cartItems"></div>
+
+          <div class="mode" role="radiogroup" aria-label="Sposób odbioru">
+            <button type="button" class="mode-btn on" data-mode="pickup" role="radio" aria-checked="true">Odbiór osobisty</button>
+            <button type="button" class="mode-btn" data-mode="delivery" role="radio" aria-checked="false">Dowóz 🛵</button>
+          </div>
+
+          <div class="km" id="kmBox" hidden>
+            <label for="km">Odległość od baru: <b id="kmVal">1 km</b></label>
+            <input type="range" id="km" min="1" max="10" step="1" value="1">
+            <div class="km-scale"><span>1 km</span><span>5 km</span><span>10 km</span></div>
+          </div>
+
+          <div class="sum" id="sum"></div>
+
+          <form class="order-form" id="orderForm" novalidate>
+            <div class="row">
+              <label>Imię <input id="oName" autocomplete="given-name" required></label>
+              <label>Telefon <input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+            </div>
+            <label id="addrLabel" hidden>Adres dowozu <input id="oAddr" autocomplete="street-address"></label>
+            <label>Uwagi <input id="oNote" placeholder="np. bez cebuli, frytki na bataty"></label>
+            <p class="form-error" id="orderError" role="alert"></p>
+            <button type="submit" class="btn btn-full">Złóż zamówienie</button>
+          </form>
+
+          <div class="done" id="orderDone" hidden>
+            <h3>Prawie gotowe 🍔</h3>
+            <p id="doneSummary"></p>
+            <div class="hero-actions">
+              <a class="btn" id="smsBtn">Wyślij SMS z zamówieniem</a>
+              <a class="btn btn-ghost" id="doneCall"></a>
+            </div>
+            <p class="note" id="doneNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact-sec" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Wpadnij na burgera</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <a class="btn btn-ghost" id="contactCall"></a>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- podgląd zdjęć -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galeria">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Zamknij">✕</button>
+    <img id="lbImg" alt="">
+  </div>
+
+  <!-- pasek na telefonie -->
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-cart" href="#zamow">Koszyk · <b id="mbTotal">0 zł</b></a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- liść monstery (używany kilka razy) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="monstera" viewBox="0 0 200 260">
+      <mask id="mcut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="260">
+        <rect width="200" height="260" fill="#fff"/>
+        <g stroke="#000" stroke-width="10" stroke-linecap="round"><line x1="-6" y1="52" x2="58" y2="78"/><line x1="206" y1="52" x2="142" y2="78"/><line x1="-6" y1="86" x2="58" y2="112"/><line x1="206" y1="86" x2="142" y2="112"/><line x1="-6" y1="120" x2="58" y2="146"/><line x1="206" y1="120" x2="142" y2="146"/><line x1="-6" y1="154" x2="58" y2="180"/><line x1="206" y1="154" x2="142" y2="180"/><line x1="-6" y1="186" x2="58" y2="212"/><line x1="206" y1="186" x2="142" y2="212"/></g>
+        <g fill="#000"><ellipse cx="74" cy="96" rx="7" ry="4"/><ellipse cx="126" cy="96" rx="7" ry="4"/><ellipse cx="72" cy="164" rx="7" ry="4"/><ellipse cx="128" cy="164" rx="7" ry="4"/></g>
+      </mask>
+      <path fill="currentColor" mask="url(#mcut)" d="M100 238C40 228 6 180 8 122 10 62 50 16 100 32 150 16 190 62 192 122 194 180 160 228 100 238z"/>
+      <path d="M100 258V40" stroke="#0c1a15" stroke-width="4" opacity=".45" fill="none"/>
+    </symbol>
+  </svg>
+
+  <script src="../wspolne/demo-guard.js"></script>
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

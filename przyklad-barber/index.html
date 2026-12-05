@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- demo: nie indeksować w Google, dopóki klient nie kupi strony -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Twój Barber · przykładowa strona barbera</title>
+  <meta name="description" content="Przykładowa strona barbera: cennik, zespół i zapis online.">
+  <!-- podgląd linku w Messengerze / WhatsAppie -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twój Barber · przykładowa strona">
+  <meta property="og:description" content="Cennik, pakiet przed ślubem i zapis online.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta name="theme-color" content="#1c2a4a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-bar" id="demoBar" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" id="logo"></a>
+    <nav class="nav-links">
+      <a href="#cennik">Cennik</a>
+      <a href="#dzieci">Dzieci</a>
+      <a href="#zespol">Zespół</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#rezerwacja" class="btn btn-small">Zapisz się</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status" id="status"></p>
+          <p class="eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-text" id="heroText"></p>
+          <div class="hero-actions">
+            <a href="#rezerwacja" class="btn">Zarezerwuj wizytę</a>
+            <a class="btn btn-ghost" id="heroCall"></a>
+          </div>
+          <a class="rating" id="rating" href="#opinie"></a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="pole">
+            <span class="pole-cap"></span>
+            <span class="pole-glass"><span class="pole-stripes"></span></span>
+            <span class="pole-cap bottom"></span>
+          </div>
+          <div class="badge">
+            <div class="badge-ring"></div>
+            <div class="badge-photo"></div>
+            <span class="badge-star s1">★</span>
+            <span class="badge-star s2">★</span>
+            <span class="badge-star s3">★</span>
+          </div>
+          <div class="ticket">
+            <span>Barber</span><strong>Shop</strong><span>ul. Przykładowa 1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASEK USŁUG -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Strzyżenie męskie</span><i>★</i><span>Broda i wąsy</span><i>★</i><span>Golenie brzytwą</span><i>★</i><span>Strzyżenie chłopięce</span><i>★</i><span>Pakiet przed ślubem</span><i>★</i>
+        <span>Strzyżenie męskie</span><i>★</i><span>Broda i wąsy</span><i>★</i><span>Golenie brzytwą</span><i>★</i><span>Strzyżenie chłopięce</span><i>★</i><span>Pakiet przed ślubem</span><i>★</i>
+      </div>
+    </div>
+
+    <!-- CENNIK -->
+    <section class="section" id="cennik">
+      <div class="container">
+        <p class="eyebrow">Usługi</p>
+        <h2>Cennik</h2>
+        <div class="board">
+          <div class="board-head"><span>Strzyżenie · Broda · Golenie</span><span>★ Barber ★</span></div>
+          <div class="services" id="services"></div>
+        </div>
+        <p class="note" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- DZIECI + ŚLUB -->
+    <section class="section section-alt" id="dzieci">
+      <div class="container">
+        <p class="eyebrow">Dla całej rodziny</p>
+        <h2>Od pierwszego strzyżenia po ślub</h2>
+        <div class="features">
+          <article class="feature kids">
+            <div class="feature-art">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="56" class="fa-bg"/>
+                <circle cx="60" cy="64" r="30" class="fa-face"/>
+                <path d="M32 56c2-20 18-30 34-28 14 2 24 12 24 26-8-6-18-8-28-6-10 2-20 6-30 8z" class="fa-hair"/>
+                <circle cx="49" cy="66" r="3.5" class="fa-eye"/><circle cx="71" cy="66" r="3.5" class="fa-eye"/>
+                <path d="M50 78c6 6 14 6 20 0" class="fa-smile"/>
+                <circle cx="42" cy="76" r="4" class="fa-cheek"/><circle cx="78" cy="76" r="4" class="fa-cheek"/>
+              </svg>
+            </div>
+            <h3>Pierwsze strzyżenie bez stresu</h3>
+            <p>Dzieci są tu mile widziane. Spokojnie, cierpliwie i z uśmiechem, nawet z najmłodszymi. Rodzice mówią o tym w opiniach najczęściej.</p>
+            <ul class="ticks">
+              <li>Strzyżenie chłopięce w 30 minut</li>
+              <li>Można przyjść z rodzeństwem jeden po drugim</li>
+              <li>Pamiątkowy kosmyk dla rodziców na życzenie</li>
+            </ul>
+            <a href="#rezerwacja" class="btn btn-small" data-service="Strzyżenie chłopięce">Zapisz dziecko</a>
+          </article>
+
+          <article class="feature wedding">
+            <div class="feature-art">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="56" class="fa-bg"/>
+                <path d="M24 70l36-14 36 14-36 14z" class="fa-tie-l"/>
+                <path d="M24 70l36-14v28zM96 70L60 56v28z" class="fa-bow"/>
+                <circle cx="60" cy="70" r="8" class="fa-knot"/>
+                <path d="M44 38l4-10 4 10 10 1-8 6 3 10-9-6-9 6 3-10-8-6z" class="fa-spark"/>
+                <path d="M80 30l2-6 2 6 6 1-5 3 2 6-5-4-5 4 2-6-5-3z" class="fa-spark"/>
+              </svg>
+            </div>
+            <h3>Pakiet przed ślubem</h3>
+            <p>Strzyżenie, broda i stylizacja, żeby na zdjęciach wszystko było idealnie. Najlepiej zapisać się 1–2 dni przed uroczystością.</p>
+            <ul class="ticks">
+              <li>Strzyżenie + broda + golenie brzytwą</li>
+              <li>Możliwość wizyty z drużbami</li>
+              <li>Termin można zarezerwować z wyprzedzeniem</li>
+            </ul>
+            <a href="#rezerwacja" class="btn btn-small" data-service="Pakiet przed ślubem">Zarezerwuj pakiet</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="gallery" id="gallery" aria-label="Galeria"></section>
+
+    <!-- ZESPÓŁ -->
+    <section class="section" id="zespol">
+      <div class="container">
+        <p class="eyebrow">Zespół</p>
+        <h2>Dziewczyny od nożyczek i brzytwy</h2>
+        <div class="team" id="team"></div>
+        <p class="note team-note">Imiona i zdjęcia całego zespołu salon doda w wersji docelowej.</p>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section class="section section-alt" id="opinie">
+      <div class="container">
+        <p class="eyebrow" id="reviewsEyebrow"></p>
+        <h2>Co mówią klienci</h2>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- REZERWACJA -->
+    <section class="section" id="rezerwacja">
+      <div class="container narrow">
+        <p class="eyebrow">Zapis online</p>
+        <h2>Zarezerwuj termin</h2>
+        <p class="lead">Wybierz usługę i godzinę. Bez dzwonienia w trakcie strzyżenia, potwierdzimy SMS-em.</p>
+
+        <form class="booking" id="booking" novalidate>
+          <label>Usługa
+            <select name="service" id="fService" required></select>
+          </label>
+          <label>Barberka
+            <select name="barber" id="fBarber"></select>
+          </label>
+          <div class="field">
+            <span class="field-label">Dzień</span>
+            <div class="days" id="days" role="radiogroup" aria-label="Dzień"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Godzina <span id="slotsInfo"></span></span>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Godzina"></div>
+          </div>
+          <div class="row">
+            <label>Imię
+              <input type="text" name="name" id="fName" autocomplete="given-name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" name="phone" id="fPhone" autocomplete="tel" inputmode="tel" required>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button type="submit" class="btn btn-full">Wyślij prośbę o termin</button>
+        </form>
+
+        <div class="booked" id="booked" hidden>
+          <h3>Prawie gotowe 💈</h3>
+          <p id="bookedSummary"></p>
+          <div class="hero-actions">
+            <a class="btn" id="smsBtn">Wyślij SMS z rezerwacją</a>
+            <a class="btn btn-ghost" id="bookedCall"></a>
+          </div>
+          <p class="note" id="bookedNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section section-alt" id="kontakt">
+      <div class="container contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Szukaj słupka przy wejściu</h2>
+          <p class="address" id="address"></p>
+          <table class="hours" id="hours"></table>
+          <a class="btn btn-ghost" id="contactCall"></a>
+        </div>
+        <iframe class="map" id="map" title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- podgląd zdjęć -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galeria">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Zamknij">✕</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Poprzednie">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Następne">›</button>
+    <span class="lb-count" id="lbCount"></span>
+  </div>
+
+  <!-- pasek na telefonie -->
+  <div class="mobile-bar">
+    <a class="mb-call" id="mbCall">Zadzwoń</a>
+    <a class="mb-book" href="#rezerwacja">Zapisz się</a>
+  </div>
+
+  <script src="../wspolne/demo-guard.js"></script>
+  <script src="site.config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

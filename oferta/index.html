@@ -58,6 +58,15 @@
     .phone iframe { position: absolute; top: 0; left: 0; width: 375px; height: 760px; border: 0; transform-origin: 0 0; pointer-events: none; }
     .ex h3 { font-size: 28px; margin-bottom: 8px; }
     .ex p { color: var(--muted); margin: 0 0 20px; }
+    .more-title { font-size: 28px; margin: 48px 0 18px; }
+    .more { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .mx { display: grid; grid-template-rows: auto 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .mx:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(29, 26, 23, .12); }
+    .mx img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--sand); }
+    .mx div { padding: 14px 16px 18px; display: grid; align-content: start; }
+    .mx h4 { font-family: var(--serif); font-size: 21px; line-height: 1.1; margin: 0 0 6px; }
+    .mx p { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0 0 10px; }
+    .mx span { font-weight: 700; font-size: 14px; color: var(--accent); }
     .premium { margin-top: 24px; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
     /* co dostajesz */
@@ -102,6 +111,7 @@
     @media (max-width: 900px) {
       .examples, .price { grid-template-columns: 1fr; }
       .included { grid-template-columns: 1fr 1fr; }
+      .more { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 640px) {
       .logo small { display: none; }
@@ -110,6 +120,10 @@
       .ex { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 18px; }
       .phone { width: min(230px, 70vw); }
       .included, .steps { grid-template-columns: 1fr; }
+      .more { grid-template-columns: 1fr; gap: 12px; }
+      .mx { grid-template-columns: 112px 1fr; grid-template-rows: none; }
+      .mx img { height: 100%; aspect-ratio: auto; min-height: 112px; }
+      .mx div { padding: 12px 14px; }
       .price-main, .contact { padding: 32px 22px; }
       .price-rows { padding: 8px 20px; }
       .actions .btn { flex: 1 1 100%; }
@@ -145,6 +159,8 @@
         <h2 data-t="examplesTitle"></h2>
         <p class="lead" data-t="examplesLead"></p>
         <div class="examples" id="examples"></div>
+        <h3 class="more-title" data-t="moreTitle"></h3>
+        <div class="more" id="more"></div>
         <a class="premium" id="premium" target="_blank" rel="noopener"></a>
       </div>
     </section>
@@ -211,6 +227,14 @@
         { url: "../szablon-beauty/", key: "demo1" },
         { url: "../szablon-uslugi/", key: "demo2" },
       ],
+      // компактные карточки «Ещё примеры» (обезличенные копии старых демо); img = id фото Unsplash
+      more: [
+        { url: "../przyklad-burger/", key: "burger", img: "1572802419224-296b0aeee0d9" },
+        { url: "../przyklad-cukiernia/", key: "cukiernia", img: "1565958011703-44f9829ba187" },
+        { url: "../przyklad-kwiaciarnia/", key: "kwiaciarnia", img: "1526047932273-341f2a7631f9" },
+        { url: "../przyklad-barber/", key: "barber", img: "1595476108010-b4d1f102b1b1" },
+        { url: "../przyklad-warsztat/", key: "warsztat", img: "1625047509168-a7026f36de04" },
+      ],
       premiumUrl: "../sakura-3d/",
     };
 
@@ -225,6 +249,12 @@
         demo1: ["Salon beauty", "Cennik, bon podarunkowy na święta i zapis na konkretną godzinę."],
         demo2: ["Usługi: sprzątanie", "Kalkulator ceny i zamówienie z adresem i terminem."],
         open: "Otwórz demo",
+        moreTitle: "Więcej przykładów",
+        burger: ["Burgerownia", "Menu z cenami i koszyk, który sam liczy promocje i dowóz."],
+        cukiernia: ["Cukiernia", "Konfigurator tortu z podglądem i zapisy grup na warsztaty."],
+        kwiaciarnia: ["Kwiaciarnia", "Kreator bukietu: okazja, budżet, kolory i dostawa z bilecikiem."],
+        barber: ["Barber", "Cennik, wybór barbera i zapis na konkretną godzinę."],
+        warsztat: ["Mechanik", "Zgłoszenie usterki z marką i rocznikiem auta, cennik usług."],
         premium: "Potrzebujesz czegoś bardziej efektownego? Zobacz stronę z animacją 3D →",
         includedTitle: "Co dostajesz",
         included: ["Strona na telefon i komputer", "Cennik, który zmieniam za Ciebie", "Przycisk zapisu: Booksy, WhatsApp, SMS albo formularz", "Bon podarunkowy albo kalkulator ceny", "Mapa, godziny otwarcia i opinie", "Ustawienia pod Google: tytuł, opis, dane firmy"],
@@ -248,6 +278,12 @@
         demo1: ["Салон краси", "Прайс, подарунковий сертифікат на свята й запис на конкретний час."],
         demo2: ["Послуги: прибирання", "Калькулятор ціни й замовлення з адресою та датою."],
         open: "Відкрити демо",
+        moreTitle: "Більше прикладів",
+        burger: ["Бургерна", "Меню з цінами й кошик, що сам рахує акції та доставку."],
+        cukiernia: ["Кондитерська", "Конструктор торта з переглядом і запис груп на майстер-класи."],
+        kwiaciarnia: ["Квіткова крамниця", "Конструктор букета: привід, бюджет, кольори й доставка з листівкою."],
+        barber: ["Барбершоп", "Прайс, вибір майстра й запис на конкретний час."],
+        warsztat: ["Автосервіс", "Заявка про несправність з маркою та роком авто, прайс послуг."],
         premium: "Потрібно щось ефектніше? Подивіться сайт з 3D-анімацією →",
         includedTitle: "Що ви отримуєте",
         included: ["Сайт для телефона й комп'ютера", "Прайс, який я змінюю за вас", "Кнопка запису: Booksy, WhatsApp, SMS або форма", "Подарунковий сертифікат або калькулятор ціни", "Карта, години роботи й відгуки", "Налаштування для Google: заголовок, опис, дані фірми"],
@@ -271,6 +307,12 @@
         demo1: ["Салон красоты", "Прайс, подарочный сертификат к праздникам и запись на конкретное время."],
         demo2: ["Услуги: уборка", "Калькулятор цены и заказ с адресом и датой."],
         open: "Открыть демо",
+        moreTitle: "Ещё примеры",
+        burger: ["Бургерная", "Меню с ценами и корзина, которая сама считает акции и доставку."],
+        cukiernia: ["Кондитерская", "Конструктор торта с превью и запись групп на мастер-классы."],
+        kwiaciarnia: ["Цветочный магазин", "Конструктор букета: повод, бюджет, цвета и доставка с открыткой."],
+        barber: ["Барбершоп", "Прайс, выбор мастера и запись на конкретное время."],
+        warsztat: ["Автосервис", "Заявка о поломке с маркой и годом авто, прайс услуг."],
         premium: "Нужно что-то эффектнее? Посмотрите сайт с 3D-анимацией →",
         includedTitle: "Что вы получаете",
         included: ["Сайт для телефона и компьютера", "Прайс, который я меняю за вас", "Кнопка записи: Booksy, WhatsApp, SMS или форма", "Подарочный сертификат или калькулятор цены", "Карта, часы работы и отзывы", "Настройка для Google: заголовок, описание, данные фирмы"],
@@ -310,6 +352,11 @@
             <div class="phone"><iframe src="${esc(d.url)}" title="${esc(L[d.key][0])}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
             <div><h3>${esc(L[d.key][0])}</h3><p>${esc(L[d.key][1])}</p><a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(L.open)}</a></div>
           </article>`).join("");
+        $("more").innerHTML = (OFFER.more || []).map((d) => `
+          <a class="mx" href="${esc(d.url)}" target="_blank" rel="noopener">
+            <img src="https://images.unsplash.com/photo-${esc(d.img)}?auto=format&fit=crop&w=600&h=450&q=70" alt="" loading="lazy">
+            <div><h4>${esc(L[d.key][0])}</h4><p>${esc(L[d.key][1])}</p><span>${esc(L.open)} →</span></div>
+          </a>`).join("");
         $("premium").href = OFFER.premiumUrl;
         $("premium").textContent = L.premium;
         $("included").innerHTML = L.included.map((x) => `<li>${esc(x)}</li>`).join("");
